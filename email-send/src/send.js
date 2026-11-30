@@ -23,6 +23,8 @@ export function mime({from, to, subject, text, html, replyTo}){
     'To: '+formatAddr(to),
     'Reply-To: '+formatAddr(replyTo),
     'Subject: '+headerName(subject||''),
+    'Date: '+new Date().toUTCString(),
+    'Message-ID: <'+crypto.randomUUID()+'@whichpadel.com>',
     'MIME-Version: 1.0',
     'Content-Type: multipart/alternative; boundary="'+boundary+'"',
     '',
@@ -53,4 +55,24 @@ export function payload(input){
     html: input&&input.html||'',
   });
   return {from: from.email, to: to.email, raw, replyTo: replyTo.email};
+}
+
+const LOGIN_SQL = 'SELECT u.email AS email, t.expires AS expires FROM login_tokens t JOIN users u ON u.id = t.user_id WHERE t.hash = ?';
+
+export async function loginPayload(db, input, now = new Date()){
+  if(!input || input.kind!=='login') throw new Error('kind');
+  if('to' in input) throw new Error('to');
+  const hash = input.tokenHash;
+  if(typeof hash!=='string' || !/^[0-9a-f]{64}$/.test(hash)) throw new Error('token');
+  if(!db) throw new Error('db');
+  const row = await db.prepare(LOGIN_SQL).bind(hash).first();
+  if(!row || !row.email || !(String(row.expires) > now.toISOString())) throw new Error('token');
+  return payload({
+    from:{email:ALLOWED_SENDER, name:'WhichPadel'},
+    to:row.email,
+    replyTo:{email:REPLY_TO, name:'WhichPadel'},
+    subject:input.subject,
+    text:input.text,
+    html:input.html,
+  });
 }

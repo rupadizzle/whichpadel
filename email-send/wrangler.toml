@@ -6,3 +6,18 @@ workers_dev = false
 [[send_email]]
 name = "MAIL"
 allowed_sender_addresses = ["noreply@whichpadel.com"]
+
+[[d1_databases]]
+binding = "ACCT"
+database_name = "whichpadel-accounts"
+database_id = "18a6503d-938d-4b46-9c0d-07022fb5ab98"
+preview_database_id = "2dbd9911-d4cd-4d04-8c6f-9f391ceabf96"
+
+[[env.preview.send_email]]
+name = "MAIL"
+allowed_sender_addresses = ["noreply@whichpadel.com"]
+
+[[env.preview.d1_databases]]
+binding = "ACCT"
+database_name = "whichpadel-accounts-preview"
+database_id = "2dbd9911-d4cd-4d04-8c6f-9f391ceabf96"

@@ -9,16 +9,15 @@ const MAIL={
  it:['Il tuo link di accesso a WhichPadel','Usa questo link per conservare le racchette salvate. Scade tra 30 minuti.\n\n{url}\n\nSe non hai chiesto tu l’accesso, ignora questa email.'],
  de:['Dein WhichPadel-Anmeldelink','Mit diesem Link behältst du deine gespeicherten Schläger. Er gilt 30 Minuten.\n\n{url}\n\nWenn du das nicht warst, ignoriere diese E-Mail.'],
 };
-const FROM={email:'noreply@whichpadel.com',name:'WhichPadel'};
 function mailHtml(text, link){
  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  return '<p>'+text.split('{url}').map(esc).join('<a href="'+esc(link)+'">'+esc(link)+'</a>').replace(/\n/g,'<br>')+'</p>';
 }
-async function sendLink(env, email, link, lang){
+async function sendLink(env, tokenHash, link, lang){
  if(!env.EMAIL) return 'mail';
  const [subject, body]=(MAIL[lang]||MAIL.en);
  try{
-  await env.EMAIL.send({from:FROM,to:email,subject,text:body.replace('{url}',link),html:mailHtml(body,link),replyTo:{email:'hello@whichpadel.com',name:'WhichPadel'}});
+  await env.EMAIL.send({kind:'login',tokenHash,subject,text:body.replace('{url}',link),html:mailHtml(body,link)});
   return 'ok';
  }catch{ return 'send'; }
 }
@@ -31,6 +30,7 @@ export async function onRequestPost({request,env}){
  if(b.website) return J({ok:true});
  if(!await turnstileOk(request,env,b.turnstile||b['cf-turnstile-response'])) return J({ok:false},400);
  const email=String(b.email||'').trim().toLowerCase(); if(!RX.test(email)) return J({ok:false},400);
+ if(await limited(request,'authto',env,3,600,await sha256(email))) return J({ok:false},429);
  if(email.endsWith('@qa.invalid')) return J({ok:true,dry:true});
  if(!env.EMAIL) return J({ok:false,err:'soon'},503);
  const lang=LANG.has(b.lang)?b.lang:'en';
@@ -44,7 +44,7 @@ export async function onRequestPost({request,env}){
  await env.ACCT.prepare('INSERT INTO login_tokens(hash,user_id,expires) VALUES(?,?,?)').bind(hash,user.id,exp).run();
  const link=new URL('/api/auth/finish', request.url);
  link.searchParams.set('t', raw); link.searchParams.set('next', safeNext(b.next));
- const sent=await sendLink(env, email, link.toString(), lang);
+ const sent=await sendLink(env, hash, link.toString(), lang);
  if(sent!=='ok'){ await env.ACCT.prepare('DELETE FROM login_tokens WHERE hash=?').bind(hash).run(); return J({ok:false,err:sent}, sent==='mail'?503:502); }
  return J({ok:true});
 }
