@@ -1,10 +1,10 @@
 import { WorkerEntrypoint } from 'cloudflare:workers';
 import { EmailMessage } from 'cloudflare:email';
-import { payload } from './send.js';
+import { loginPayload } from './send.js';
 
 export class Sender extends WorkerEntrypoint {
   async send(input){
-    const p = payload(input);
+    const p = await loginPayload(this.env.ACCT, input);
     await this.env.MAIL.send(new EmailMessage(p.from, p.to, p.raw));
     return 'ok';
   }

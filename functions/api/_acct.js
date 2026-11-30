@@ -8,10 +8,10 @@ export function originOk(request){
  const o=request.headers.get('origin'); if(!o) return false;
  return /^https:\/\/([a-z0-9-]+\.)?(whichpadel\.com|whichpadel\.pages\.dev)$/.test(o)||/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(o);
 }
-export async function limited(request, scope, env, max=10, windowSec=600){
+export async function limited(request, scope, env, max=10, windowSec=600, id=''){
  try{
   const kv=env&&env.SUBSCRIBERS; if(!kv) return false;
-  const ip=request.headers.get('cf-connecting-ip')||'local';
+  const ip=id||request.headers.get('cf-connecting-ip')||'local';
   const bucket=Math.floor(Date.now()/(windowSec*1000));
   const key='rl:'+scope+':'+ip+':'+bucket;
   const n=Number(await kv.get(key))||0;
