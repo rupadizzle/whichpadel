@@ -23,6 +23,8 @@ export function mime({from, to, subject, text, html, replyTo}){
     'To: '+formatAddr(to),
     'Reply-To: '+formatAddr(replyTo),
     'Subject: '+headerName(subject||''),
+    'Date: '+new Date().toUTCString(),
+    'Message-ID: <'+crypto.randomUUID()+'@whichpadel.com>',
     'MIME-Version: 1.0',
     'Content-Type: multipart/alternative; boundary="'+boundary+'"',
     '',

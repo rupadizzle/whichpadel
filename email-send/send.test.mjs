@@ -26,6 +26,8 @@ test('payload builds MIME with Reply-To and rejects other senders', ()=>{
   assert.match(p.raw, /Reply-To: WhichPadel <hello@whichpadel.com>/);
   assert.match(p.raw, /From: WhichPadel <noreply@whichpadel.com>/);
   assert.match(p.raw, /Subject: Your WhichPadel sign-in link/);
+  assert.match(p.raw, /\r\nMessage-ID: <[0-9a-f-]{36}@whichpadel\.com>\r\n/);
+  assert.match(p.raw, /\r\nDate: [A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT\r\n/);
   assert.throws(()=>payload({from:{email:'hello@whichpadel.com'}, to:'a@b.c', subject:'x', text:'y'}), /sender/);
   assert.throws(()=>payload({from:{email:ALLOWED_SENDER}, to:'', subject:'x', text:'y'}), /to/);
 });
