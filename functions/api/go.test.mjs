@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolve, productUrl, tracked, utm, onRequestGet, onRequest } from './go.js';
+import { resolve, productUrl, tracked, utm, countClick, onRequestGet, onRequest } from './go.js';
 
 const IT = 'https://pin.padelproshop.com/t/t?a=1952832735&as=2129249905&t=2&tk=1&url={url}';
 const FR = 'https://pin.padelproshop.com/t/t?a=2048842705&as=2129250299&t=2&tk=1&url={url}';
@@ -13,8 +13,20 @@ const esUrl = 'https://padelproshop.com/es/products/adidas-metalbone-2026';
 function kv(map) {
   return { get: async k => (map[k] ?? null) };
 }
-async function go(qs, env) {
-  const res = await onRequestGet({ request: new Request('https://whichpadel.com/api/go?' + qs), env: env || {} });
+function mem(initial) {
+  const data = { ...(initial || {}) };
+  const puts = [];
+  return {
+    data,
+    puts,
+    AFFILIATE: {
+      get: async k => (data[k] ?? null),
+      put: async (k, v, opts) => { data[k] = v; puts.push({ k, v, opts }); },
+    },
+  };
+}
+async function go(qs, env, extra) {
+  const res = await onRequestGet({ request: new Request('https://whichpadel.com/api/go?' + qs), env: env || {}, ...(extra || {}) });
   return { status: res.status, location: res.headers.get('location'), cache: res.headers.get('cache-control') };
 }
 
@@ -113,4 +125,110 @@ test('onRequestGet uses KV and refuses non-GET', async () => {
 
   const post = onRequest();
   assert.equal(post.status, 405);
+});
+
+test('countClick uses clicks:UTC-day:shop:REGION and increments an integer string', async () => {
+  const store = mem();
+  const now = new Date('2026-12-08T00:30:00.000Z');
+  const key = 'clicks:2026-12-08:padelproshop.com:IT';
+  await countClick(store.AFFILIATE, 'padelproshop.com', 'IT', now);
+  assert.equal(store.puts.length, 1);
+  assert.equal(store.puts[0].k, key);
+  assert.equal(store.puts[0].v, '1');
+  assert.deepEqual(store.puts[0].opts, { expirationTtl: 7776000 });
+  await countClick(store.AFFILIATE, 'padelproshop.com', 'IT', now);
+  assert.equal(store.data[key], '2');
+  assert.equal(store.puts[1].v, '2');
+  assert.equal(store.puts[1].opts.expirationTtl, 7776000);
+
+  const next = mem({ 'clicks:2026-01-01:padelproshop.com:GB': '9' });
+  await countClick(next.AFFILIATE, 'padelproshop.com', 'GB', new Date('2026-01-01T00:00:00.000Z'));
+  assert.equal(next.data['clicks:2026-01-01:padelproshop.com:GB'], '10');
+
+  const late = mem();
+  await countClick(late.AFFILIATE, 'padelproshop.com', 'DE', new Date('2026-12-31T23:59:59.000Z'));
+  assert.equal(late.puts[0].k, 'clicks:2026-12-31:padelproshop.com:DE');
+  await countClick(null, 'padelproshop.com', 'IT', now);
+});
+
+test('onRequestGet counts a 302 only, and does not wait for the write', async () => {
+  const day = new Date().toISOString().slice(0, 10);
+  const store = mem({ 'padelproshop.com:IT': IT });
+  let release;
+  const gate = new Promise(r => { release = r; });
+  const realGet = store.AFFILIATE.get;
+  store.AFFILIATE.get = async k => {
+    if (String(k).startsWith('clicks:')) await gate;
+    return realGet(k);
+  };
+  const pending = [];
+  const qs = 'shop=padelproshop.com&region=it&url=' + encodeURIComponent(raw);
+  const env = { AFFILIATE: store.AFFILIATE };
+  const raced = go(qs, env, { waitUntil: p => pending.push(p) });
+  let timer;
+  const winner = await Promise.race([
+    raced.then(res => ({ res })),
+    new Promise(r => { timer = setTimeout(() => r({ timeout: true }), 200); }),
+  ]);
+  clearTimeout(timer);
+  if (winner.timeout) release();
+  assert.equal(winner.timeout, undefined);
+  const ok = winner.res;
+  assert.equal(ok.status, 302);
+  assert.equal(ok.cache, 'no-store');
+  assert.equal(new URL(ok.location).hostname, 'pin.padelproshop.com');
+  const key = 'clicks:' + day + ':padelproshop.com:IT';
+  assert.equal(store.data[key], undefined);
+  assert.equal(pending.length, 1);
+  release();
+  await Promise.all(pending);
+  assert.equal(store.data[key], '1');
+  assert.equal(store.puts[0].opts.expirationTtl, 7776000);
+
+  store.data[key] = '41';
+  const again = await go(qs, { AFFILIATE: store.AFFILIATE }, { waitUntil: p => pending.push(p) });
+  assert.equal(again.status, 302);
+  await Promise.all(pending);
+  assert.equal(store.data[key], '42');
+
+  const bad = await go('shop=evil.com&region=IT&url=' + encodeURIComponent(raw), { AFFILIATE: store.AFFILIATE }, { waitUntil: p => pending.push(p) });
+  assert.equal(bad.status, 400);
+  assert.equal(bad.location, null);
+  await Promise.all(pending);
+  assert.equal(store.data[key], '42');
+  assert.equal(store.puts.length, 2);
+
+  assert.equal(onRequest().status, 405);
+  assert.equal(store.puts.length, 2);
+});
+
+test('a throwing click counter still returns the 302', async () => {
+  const pending = [];
+  const waitUntil = p => pending.push(p);
+  const qs = 'shop=padelproshop.com&region=IT&url=' + encodeURIComponent(raw);
+  const getBoom = {
+    get: async () => { throw new Error('get failed'); },
+    put: async () => { throw new Error('put failed'); },
+  };
+  const got = await go(qs, { AFFILIATE: getBoom }, { waitUntil });
+  assert.equal(got.status, 302);
+  assert.match(got.location, /utm_source=whichpadel/);
+  assert.equal(got.cache, 'no-store');
+  await Promise.all(pending);
+
+  let puts = 0;
+  const putBoom = {
+    get: async k => (k === 'padelproshop.com:IT' ? IT : '3'),
+    put: async () => { puts += 1; throw new Error('put failed'); },
+  };
+  const pinned = await go(qs, { AFFILIATE: putBoom }, { waitUntil });
+  assert.equal(pinned.status, 302);
+  assert.equal(new URL(pinned.location).hostname, 'pin.padelproshop.com');
+  await Promise.all(pending);
+  assert.equal(puts, 1);
+
+  const unhooked = await go(qs, { AFFILIATE: putBoom });
+  assert.equal(unhooked.status, 302);
+  assert.equal(new URL(unhooked.location).hostname, 'pin.padelproshop.com');
+  await new Promise(r => setImmediate(r));
 });
