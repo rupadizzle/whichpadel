@@ -6,6 +6,7 @@ const LOCALE = { IT:'it', FR:'fr', ES:'es', PT:'pt', DE:'de' };
 const PRODUCT = /^\/(?:(?:[a-z]{2}|en-us)\/)?products\//;
 const MAX_URL = 2000;
 const HDR = { 'cache-control': 'no-store' };
+const CLICK_TTL = 7776000;
 
 export function hostOf(u) {
   return u.hostname.replace(/^www\./, '').toLowerCase();
@@ -68,7 +69,19 @@ export function resolve({ shop, region, url, template }) {
   return { status: 302, location: dest };
 }
 
-export async function onRequestGet({ request, env }) {
+export async function countClick(kv, shop, region, now = new Date()) {
+  if (!kv) return;
+  try {
+    const key = 'clicks:' + now.toISOString().slice(0, 10) + ':' + shop + ':' + region;
+    const cur = await kv.get(key);
+    const n = (parseInt(cur, 10) || 0) + 1;
+    await kv.put(key, String(n), { expirationTtl: CLICK_TTL });
+  } catch {}
+}
+
+export async function onRequestGet(ctx) {
+  const request = ctx.request;
+  const env = ctx.env;
   const q = new URL(request.url).searchParams;
   const shop = q.get('shop') || '';
   const region = (q.get('region') || '').toUpperCase();
@@ -79,6 +92,10 @@ export async function onRequestGet({ request, env }) {
   }
   const r = resolve({ shop, region, url, template });
   if (r.status === 400) return new Response('Bad request', { status: 400, headers: HDR });
+  if (env && env.AFFILIATE) {
+    const pending = countClick(env.AFFILIATE, shop, region);
+    if (typeof ctx.waitUntil === 'function') ctx.waitUntil(pending);
+  }
   return new Response(null, { status: 302, headers: { ...HDR, location: r.location } });
 }
 
