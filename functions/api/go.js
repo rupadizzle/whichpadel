@@ -1,9 +1,19 @@
-const SHOPS = new Set(['padelproshop.com']);
+const SHOPS = new Set(['padelproshop.com', 'padelmarket.com']);
 const REGIONS = new Set(['GB','IE','ES','PT','FR','IT','DE','NL','BE','SE','US','EU','ROW']);
-const PIN = new Set(['pin.padelproshop.com']);
-const DEST = { 'padelproshop.com': new Set(['padelproshop.com']) };
+const PIN = {
+  'padelproshop.com': new Set(['pin.padelproshop.com']),
+  'padelmarket.com': new Set(['www.awin1.com']),
+};
+const DEST = {
+  'padelproshop.com': new Set(['padelproshop.com']),
+  'padelmarket.com': new Set(['padelmarket.com']),
+};
 const LOCALE = { IT:'it', FR:'fr', ES:'es', PT:'pt', DE:'de' };
-const PRODUCT = /^\/(?:(?:[a-z]{2}|en-us)\/)?products\//;
+const LOCALISE = new Set(['padelproshop.com']);
+const PRODUCT = {
+  'padelproshop.com': /^\/(?:(?:[a-z]{2}|en-us)\/)?products\//,
+  'padelmarket.com': /^\/(?:(?:en(?:-(?:eu|gb|worldwide))?|es-(?:eu|gb|latam|worldwide)|de-eu|fr-eu|it-eu|pt-eu|sv-eu)\/)?products\//,
+};
 const MAX_URL = 2000;
 const HDR = { 'cache-control': 'no-store' };
 const CLICK_TTL = 7776000;
@@ -34,20 +44,23 @@ export function productUrl(raw, shop, region) {
   u.hash = "";
   const host = hostOf(u);
   if (!(DEST[shop] || new Set()).has(host)) return null;
-  if (!PRODUCT.test(u.pathname)) return null;
+  const product = PRODUCT[shop];
+  if (!product || !product.test(u.pathname)) return null;
   u.hostname = host;
   u.protocol = 'https:';
-  return localeUrl(u.toString(), region);
+  const out = u.toString();
+  return LOCALISE.has(shop) ? localeUrl(out, region) : out;
 }
 
-export function tracked(template, product) {
+export function tracked(template, product, shop) {
   if (typeof template !== 'string' || !template.startsWith('https://') || !template.includes('{url}')) return null;
   let out;
   try { out = new URL(template.replace('{url}', encodeURIComponent(product))); } catch { return null; }
   if (out.protocol !== 'https:') return null;
   if (out.port && out.port !== '443') return null;
   if (out.username || out.password) return null;
-  if (!PIN.has(out.hostname.toLowerCase())) return null;
+  const allow = shop ? PIN[shop] : new Set([...PIN['padelproshop.com'], ...PIN['padelmarket.com']]);
+  if (!allow || !allow.has(out.hostname.toLowerCase())) return null;
   return out.toString();
 }
 
@@ -64,7 +77,7 @@ export function resolve({ shop, region, url, template }) {
   if (!SHOPS.has(shop) || !REGIONS.has(region)) return { status: 400 };
   const product = productUrl(url, shop, region);
   if (!product) return { status: 400 };
-  const dest = tracked(template, product) || utm(product);
+  const dest = tracked(template, product, shop) || utm(product);
   if (!dest || dest.length > MAX_URL * 2 || CTRL.test(dest)) return { status: 400 };
   return { status: 302, location: dest };
 }

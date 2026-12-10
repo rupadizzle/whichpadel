@@ -232,3 +232,62 @@ test('a throwing click counter still returns the 302', async () => {
   assert.equal(new URL(unhooked.location).hostname, 'pin.padelproshop.com');
   await new Promise(r => setImmediate(r));
 });
+
+const PM = 'https://padelmarket.com/products/adidas-metalbone-2026-ale-galan-pala';
+const PM_ES = 'https://padelmarket.com/es-eu/products/adidas-metalbone-2026-ale-galan-pala';
+const AWIN = 'https://www.awin1.com/cread.php?awinmid=24562&awinaffid=3131639&ued={url}';
+
+test('Padel Market product URLs are accepted and not locale-rewritten', () => {
+  assert.equal(productUrl(PM, 'padelmarket.com', 'ES'), PM);
+  assert.equal(productUrl(PM, 'padelmarket.com', 'IT'), PM);
+  assert.equal(productUrl(PM_ES, 'padelmarket.com', 'FR'), PM_ES);
+  assert.equal(productUrl('https://www.padelmarket.com/en/products/foo', 'padelmarket.com', 'DE'), 'https://padelmarket.com/en/products/foo');
+  assert.equal(productUrl('https://padelmarket.com/en-eu/products/foo', 'padelmarket.com', 'PT'), 'https://padelmarket.com/en-eu/products/foo');
+  assert.equal(productUrl('https://padelmarket.com/sv-eu/products/foo', 'padelmarket.com', 'SE'), 'https://padelmarket.com/sv-eu/products/foo');
+  const r = resolve({ shop: 'padelmarket.com', region: 'ES', url: PM, template: null });
+  assert.equal(r.status, 302);
+  assert.equal(r.location, utm(PM));
+});
+
+test('Padel Market rejects non-product URLs and other hosts', () => {
+  for (const url of [
+    'https://padelmarket.com/collections/palas',
+    'https://padelmarket.com/pages/preguntas-frecuentes',
+    'https://padelmarket.com/policies/shipping-policy',
+    'https://padelmarket.com/es-eu/collections/palas',
+    'https://padelmarket.com/es/products/foo',
+    'https://padelmarket.com/it/products/foo',
+    'https://evil.com/products/foo',
+    'https://padelproshop.com/products/foo',
+    'https://www.padelmarket.com.evil.com/products/foo',
+    'http://padelmarket.com/products/foo',
+  ]) {
+    const r = resolve({ shop: 'padelmarket.com', region: 'ES', url, template: AWIN });
+    assert.equal(r.status, 400, url);
+    assert.equal(r.location, undefined, url);
+  }
+});
+
+test('Padel Market KV template 302s to www.awin1.com with the encoded product URL', () => {
+  const r = resolve({ shop: 'padelmarket.com', region: 'ES', url: PM, template: AWIN });
+  assert.equal(r.status, 302);
+  const loc = new URL(r.location);
+  assert.equal(loc.hostname, 'www.awin1.com');
+  assert.equal(loc.protocol, 'https:');
+  assert.equal(loc.searchParams.get('awinmid'), '24562');
+  assert.equal(loc.searchParams.get('awinaffid'), '3131639');
+  assert.equal(loc.searchParams.get('ued'), PM);
+  assert.equal(tracked(AWIN, PM_ES), AWIN.replace('{url}', encodeURIComponent(PM_ES)));
+});
+
+test('a non-awin template host is rejected for Padel Market', () => {
+  assert.equal(tracked('https://evil.com/?u={url}', PM), null);
+  assert.equal(tracked('https://www.awin1.com.evil.com/?u={url}', PM), null);
+  assert.equal(tracked('https://pin.padelproshop.com/t/t?url={url}', PM, 'padelmarket.com'), null);
+  const pinned = resolve({ shop: 'padelmarket.com', region: 'ES', url: PM, template: 'https://pin.padelproshop.com/t/t?url={url}' });
+  assert.equal(pinned.location, utm(PM));
+  const r = resolve({ shop: 'padelmarket.com', region: 'IT', url: PM, template: 'https://evil.com/?u={url}' });
+  assert.equal(r.status, 302);
+  assert.equal(r.location, utm(PM));
+  assert.equal(new URL(r.location).hostname, 'padelmarket.com');
+});

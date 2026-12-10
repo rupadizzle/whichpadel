@@ -20,6 +20,8 @@ if(okHost){ window.__pxLive=1; fetch(API,{signal:AbortSignal.timeout?AbortSignal
   const rows=os.map(o=>{const s=window.WP&&WP.shop?WP.shop(o.d,o.c):null; const st=s?s:'u'; return {...o,v:cv(o.p,o.c),st};}).filter(o=>o.st!=='n')
    .sort((a,b)=>((a.s===0)-(b.s===0))||a.v-b.v);
   const yes=rows.filter(o=>o.st==='y'), shown=yes.length?yes:rows;
+  const ex=document.getElementById('pxextra');
+  if(ex){ const have=new Set(shown.map(o=>o.d)); ex.querySelectorAll('[data-shop]').forEach(li=>{ const shop=li.dataset.shop; if(have.has(shop)){ li.remove(); return; } const a=li.querySelector('a[href*="/api/go"]'); if(a){ const u=new URL(a.getAttribute('href'),location.origin); u.searchParams.set('region',reg); a.setAttribute('href',u.pathname+'?'+u.searchParams.toString()); } const aff=li.querySelector('.pxaff'); if(aff) aff.hidden=!((SN[shop]||[])[3]||[]).includes(reg); }); if(!ex.querySelector('[data-shop]')) ex.hidden=true; }
   const low=Math.min(...shown.map(o=>cv(o.min30||o.p,o.c)));
   L.innerHTML=`<li>${PX.low30}: <b>${f(low)}</b></li>`; L.hidden=false; const sp=document.getElementById('pxstatic'); if(sp) sp.hidden=true;
   const P=document.getElementById('pxcmp'), M=document.getElementById('buymain');
