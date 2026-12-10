@@ -3,10 +3,10 @@
  "note": "Product-page URLs matched from catalogues already used. Strict match: brand, every model token, and year must agree. Not written back into the PadelTrue files.",
  "coverage": {
   "total": 1432,
-  "withUrl": 724,
+  "withUrl": 765,
   "unsourcedBefore": 967,
   "gained": 259,
-  "stillMissing": 708
+  "stillMissing": 667
  },
  "byHost": {
   "padelnuestro.com": 371,
@@ -25,19 +25,20 @@
   "padelproshop.com": 298,
   "pdhsports.com": 178,
   "wilson.com": 21,
-  "allforpadel.com": 43
+  "allforpadel.com": 43,
+  "padelmarket.com": 156
  },
  "missingByBrand": {
-  "Siux": 107,
+  "Siux": 105,
   "Drop Shot": 66,
-  "Bullpadel": 65,
   "StarVie": 52,
-  "Wilson": 42,
-  "Nox": 39,
+  "Wilson": 41,
+  "Bullpadel": 37,
+  "Nox": 34,
   "Kuikma": 32,
-  "Kombat": 28,
   "Vibora": 27,
-  "Adidas": 27,
+  "Kombat": 27,
+  "Adidas": 23,
   "Oxdog": 21,
   "Akkeron": 20,
   "Royal Padel": 18,
@@ -70,6 +71,7 @@
  "rackets": {
   "adidas-2026-world-cup-argentina": [
    "https://allforpadel.com/en/padel-rackets/7463-padel-racket-adidas-2026-world-cup-argentina-8435739406526.html",
+   "https://padelmarket.com/products/adidas-world-cup-argentina-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-world-cup-argentina-2026",
    "https://www.zonadepadel.es/adidas-padel/15064-adidas-world-cup-argentina-2026.html",
    "https://www.zonadepadel.nl/adidas-padel/15064-adidas-world-cup-argentina-2026.html"
@@ -83,12 +85,14 @@
   ],
   "adidas-2026-world-cup-colombia": [
    "https://allforpadel.com/en/padel-rackets/7452-padel-racket-adidas-2026-world-cup-colombia-8435739406441.html",
+   "https://padelmarket.com/products/adidas-world-cup-colombia-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-world-cup-colombia-2026",
    "https://www.zonadepadel.es/adidas-padel/15071-adidas-world-cup-colombia-2026.html",
    "https://www.zonadepadel.nl/adidas-padel/15071-adidas-world-cup-colombia-2026.html"
   ],
   "adidas-2026-world-cup-france": [
    "https://allforpadel.com/en/padel-rackets/7462-padel-racket-adidas-2026-world-cup-france-8435739406519.html",
+   "https://padelmarket.com/products/adidas-world-cup-france-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-world-cup-france-2026",
    "https://www.streetpadel.com/en/products/adidas-france-world-cup-2026-124858-p",
    "https://www.zonadepadel.es/adidas-padel/15063-adidas-world-cup-france-2026.html",
@@ -138,6 +142,7 @@
   ],
   "adidas-arrow-hit-carbon-ctrl-2026": [
    "https://allforpadel.com/en/padel-rackets/7536-padel-racket-adidas-arrow-hit-carbon-ctrl-8435739405918.html",
+   "https://padelmarket.com/products/adidas-arrow-hit-carbon-ctrl-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-arrow-hit-carbon-ctrl-2026",
    "https://pdhsports.com/products/adidas-arrow-hit-carbon-ctrl-padel-racket-2026",
    "https://www.padel-point.de/products/adidas-arrow-hit-carbon-ctrl-padelschlaeger-00507600307000",
@@ -147,6 +152,7 @@
   ],
   "adidas-arrow-hit-ctrl-2026": [
    "https://allforpadel.com/en/padel-rackets/7526-padel-racket-adidas-arrow-hit-ctrl-8435739405895.html",
+   "https://padelmarket.com/products/adidas-arrow-hit-ctrl-2026-alex-ruiz-pala",
    "https://padelproshop.com/products/adidas-padel-racket-arrow-hit-ctrl-2026",
    "https://pdhsports.com/products/adidas-arrow-hit-ctrl-padel-racket-2026",
    "https://www.padelnuestro.com/pala-adidas-arrow-hit-ctrl-2026-ar1cb1u23",
@@ -155,6 +161,7 @@
   ],
   "adidas-arrow-hit-light-2026-ari-sanchez": [
    "https://allforpadel.com/en/padel-rackets/7619-adidas-arrow-hit-light-ari-sanchez-padel-racket-8435739409732.html",
+   "https://padelmarket.com/products/adidas-arrow-hit-light-2026-ari-sanchez-pala",
    "https://www.padelnuestro.com/adidas-arrow-hit-light-ari-sanchez",
    "https://www.streetpadel.com/en/products/adidas-arrow-hit-light-ari-sanchez-125251-p",
    "https://www.streetpadel.com/products/adidas-arrow-hit-light-ari-sanchez-125251-p"
@@ -178,6 +185,7 @@
   "adidas-cross-it-carbon-2026": [
    "https://allforpadel.com/en/padel-rackets/7414-adidas-cross-it-carbon-maxi-arce-racket-8435739405710.html",
    "https://allforpadel.com/en/padel-rackets/7532-padel-racket-adidas-cross-it-carbon-2026-maxi-arce-8435739405963.html",
+   "https://padelmarket.com/products/adidas-cross-it-carbon-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-cross-it-carbon-2026",
    "https://pdhsports.com/products/adidas-cross-it-carbon-padel-racket-2026",
    "https://www.streetpadel.com/en/products/adidas-cross-it-carbon-2026-120456-p",
@@ -188,6 +196,7 @@
   "adidas-cross-it-carbon-ctrl-2026": [
    "https://allforpadel.com/en/padel-rackets/7333-adidas-cross-it-carbon-ctrl-racket-8435739402894.html",
    "https://allforpadel.com/en/padel-rackets/7537-padel-racket-adidas-cross-it-carbon-ctrl-2026-8435739405970.html",
+   "https://padelmarket.com/products/adidas-cross-it-carbon-ctrl-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-cross-it-carbon-ctrl-2026",
    "https://pdhsports.com/products/adidas-cross-it-carbon-ctrl-padel-racket-2026",
    "https://www.streetpadel.com/en/products/adidas-cross-it-carbon-ctrl-2026-120457-p",
@@ -196,6 +205,7 @@
   "adidas-cross-it-ctrl-2026": [
    "https://allforpadel.com/en/padel-rackets/7201-adidas-cross-it-ctrl-8436548249113.html",
    "https://allforpadel.com/en/padel-rackets/7527-padel-racket-adidas-cross-it-ctrl-2026-8435739405949.html",
+   "https://padelmarket.com/products/adidas-cross-it-ctrl-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-cross-it-ctrl-2026",
    "https://pdhsports.com/products/adidas-cross-it-ctrl-padel-racket-2026",
    "https://www.padel-point.de/products/adidas-cross-it-ctrl-padelschlaeger-00506600180000",
@@ -210,6 +220,7 @@
   ],
   "adidas-cross-it-light-2026": [
    "https://allforpadel.com/en/padel-rackets/7528-padel-racket-adidas-cross-it-light-2026-martita-ortega-8435739405956.html",
+   "https://padelmarket.com/products/adidas-cross-it-light-2026-marta-ortega-pala",
    "https://padelproshop.com/products/adidas-padel-racket-cross-it-light-martha-ortega",
    "https://pdhsports.com/products/adidas-cross-it-light-padel-racket-2026",
    "https://www.padel-point.de/products/adidas-cross-it-light-milano-2026-padelschlaeger-p0000012120301",
@@ -220,6 +231,7 @@
    "https://www.zonadepadel.nl/adidas-padel/14036-adidas-cross-it-light-2026.html"
   ],
   "adidas-cross-it-light-3-4-2025": [
+   "https://padelmarket.com/products/adidas-cross-it-light-3-4-2025-marta-ortega-pala",
    "https://padelproshop.com/products/adidas-padel-racket-cross-it-light-3-4-2025-martha-ortega",
    "https://padelproshop.com/products/pala-adidas-cross-it-light-3-4",
    "https://padelusa.com/products/adidas-cross-it-light-3-4-padel-racket",
@@ -239,6 +251,7 @@
   ],
   "adidas-cross-it-team-ctrl-2026": [
    "https://allforpadel.com/en/padel-rackets/7533-padel-racket-adidas-cross-it-team-ctrl-2026-8435739405987.html",
+   "https://padelmarket.com/products/adidas-cross-it-team-ctrl-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-cross-it-team-ctrl-2026",
    "https://pdhsports.com/products/adidas-cross-it-team-ctrl-padel-racket-2026",
    "https://www.streetpadel.com/en/products/adidas-cross-it-team-ctrl-2026-120460-p",
@@ -246,6 +259,7 @@
   ],
   "adidas-cross-it-team-light-2026": [
    "https://allforpadel.com/en/padel-rackets/7484-padel-racket-adidas-cross-it-team-light-2026-8435739405994.html",
+   "https://padelmarket.com/products/adidas-cross-it-team-light-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-cross-it-team-light-2026",
    "https://padelusa.com/products/adidas-cross-it-team-light-2026-padel-racket",
    "https://pdhsports.com/products/adidas-cross-it-team-light-padel-racket-2026",
@@ -257,6 +271,7 @@
   ],
   "adidas-drive-black-2026": [
    "https://allforpadel.com/en/padel-rackets/7491-padel-racket-adidas-drive-black-2026-8435739406038.html",
+   "https://padelmarket.com/products/adidas-drive-black-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-drive-black-2026",
    "https://pdhsports.com/products/adidas-drive-padel-racket-2026-black-red",
    "https://www.padelnuestro.com/pala-adidas-drive-black-2026-ar5ca4u22",
@@ -269,6 +284,7 @@
   ],
   "adidas-drive-blue-2026": [
    "https://allforpadel.com/en/padel-rackets/7490-padel-racket-adidas-drive-blue-2026-8435739406021.html",
+   "https://padelmarket.com/products/adidas-drive-blue-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-drive-blue-2026",
    "https://pdhsports.com/products/adidas-drive-padel-racket-2026-blue-lime",
    "https://www.padelnuestro.com/pala-adidas-drive-blue-2026-ar5ca3u71",
@@ -282,6 +298,7 @@
   ],
   "adidas-drive-light-2026": [
    "https://allforpadel.com/en/padel-rackets/7492-padel-racket-adidas-drive-light-2026-8435739406045.html",
+   "https://padelmarket.com/products/adidas-drive-light-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-drive-light-2026",
    "https://pdhsports.com/products/adidas-drive-light-padel-racket-2026-white-orange",
    "https://www.padel-point.de/products/adidas-drive-light-2026-padelschlaeger-00507600319000",
@@ -346,16 +363,21 @@
    "https://www.zonadepadel.es/adidas-padel/14018-adidas-metalbone-2026.html",
    "https://www.zonadepadel.nl/adidas-padel/14018-adidas-metalbone-2026.html"
   ],
+  "adidas-metalbone-2026-ale-galan": [
+   "https://padelmarket.com/products/adidas-metalbone-2026-ale-galan-pala"
+  ],
   "adidas-metalbone-3-3-2024": [
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-3-3-ale-galan",
    "https://www.padelnuestro.com/adidas-metalbone-3-3-2024-110141-p"
   ],
   "adidas-metalbone-3-4-2025-ale-galan": [
+   "https://padelmarket.com/products/adidas-metalbone-3-4-2025-ale-galan-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-3-4-2025-ale-galan"
   ],
   "adidas-metalbone-carbon-2026": [
    "https://allforpadel.com/en/padel-rackets/7775-padel-racket-adidas-metalbone-carbon-2026-8435739405833.html",
    "https://allforpadel.com/en/padel-rackets/7829-padel-racket-adidas-metalbone-carbon-8436548247652.html",
+   "https://padelmarket.com/products/adidas-metalbone-carbon-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-carbon-2026",
    "https://padelusa.com/products/adidas-metalbone-carbon-2026-padel-racket",
    "https://pdhsports.com/products/adidas-metalbone-carbon-padel-racket-2026",
@@ -370,12 +392,14 @@
    "https://www.padelnuestro.com/adidas-metalbone-carbon-3-3-2024-110142-p"
   ],
   "adidas-metalbone-carbon-3-4-2025": [
+   "https://padelmarket.com/products/adidas-metalbone-carbon-3-4-2025-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-carbon-3-4-2025",
    "https://padelusa.com/products/adidas-metalbone-carbon-3-4-padel-racket",
    "https://www.padelnuestro.com/pala-adidas-metalbone-carbon-3-4-ar1aa2u42"
   ],
   "adidas-metalbone-carbon-ctrl-2026": [
    "https://allforpadel.com/en/padel-rackets/7534-padel-racket-adidas-metalbone-carbon-ctrl-2026-8435739405840.html",
+   "https://padelmarket.com/products/adidas-metalbone-carbon-ctrl-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-carbon-ctrl",
    "https://padelusa.com/products/adidas-metalbone-carbon-ctrl-2026-padel-racket",
    "https://pdhsports.com/products/adidas-metalbone-carbon-ctrl-padel-racket-2026",
@@ -384,10 +408,12 @@
    "https://www.streetpadel.com/products/adidas-metalbone-carbon-ctrl-2026-120470-p"
   ],
   "adidas-metalbone-carbon-ctrl-3-4-2025": [
+   "https://padelmarket.com/products/adidas-metalbone-carbon-ctrl-3-4-2025-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-carbon-ctrl-3-4-2025"
   ],
   "adidas-metalbone-ctrl-2026": [
    "https://allforpadel.com/en/padel-rackets/7525-padel-racket-adidas-metalbone-ctrl-2026-8435739405819.html",
+   "https://padelmarket.com/products/adidas-metalbone-ctrl-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-ctrl-2026",
    "https://padelusa.com/products/adidas-metalbone-ctrl-2026-padel-racket",
    "https://pdhsports.com/products/adidas-metalbone-ctrl-padel-racket-2026",
@@ -400,6 +426,7 @@
    "https://www.padelnuestro.com/adidas-metalbone-ctrl-3-3-2024-110144-p"
   ],
   "adidas-metalbone-ctrl-3-4-2025": [
+   "https://padelmarket.com/products/adidas-metalbone-ctrl-3-4-2025-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-ctrl-3-4-2025",
    "https://padelusa.com/products/adidas-metalbone-ctrl-3-4-padel-racket",
    "https://www.padelnuestro.com/adidas-metalbone-ctrl-3-4-2025"
@@ -410,7 +437,8 @@
    "https://www.streetpadel.com/products/adidas-metalbone-hrd-2024-110145-p"
   ],
   "adidas-metalbone-hrd-2026-ale-galan": [
-   "https://allforpadel.com/en/padel-rackets/7522-padel-racket-adidas-metalbone-hrd-2026-ale-galan-8435739405826.html"
+   "https://allforpadel.com/en/padel-rackets/7522-padel-racket-adidas-metalbone-hrd-2026-ale-galan-8435739405826.html",
+   "https://padelmarket.com/products/adidas-metalbone-hrd-2026-ale-galan-pala"
   ],
   "adidas-metalbone-hrd-plus-2026": [
    "https://allforpadel.com/en/padel-rackets/7522-padel-racket-adidas-metalbone-hrd-2026-ale-galan-8435739405826.html"
@@ -428,11 +456,15 @@
    "https://www.zonadepadel.es/adidas-padel/15514-adidas-metalbone-pro-edt-2026.html",
    "https://www.zonadepadel.nl/adidas-padel/15514-adidas-metalbone-pro-edt-2026.html"
   ],
+  "adidas-metalbone-pro-edt-2026-ale-galan": [
+   "https://padelmarket.com/products/adidas-metalbone-pro-edt-2026-ale-galan-pala"
+  ],
   "adidas-metalbone-reserve-2025": [
    "https://allforpadel.com/en/padel-rackets/7423-adidas-metalbone-reserve-2025-racket-8435739405796.html"
   ],
   "adidas-metalbone-reserve-2026": [
    "https://allforpadel.com/en/padel-rackets/7540-adidas-metalbone-reserve-2026-racket-8435739409459.html",
+   "https://padelmarket.com/products/adidas-metalbone-reserve-edt-2026-ale-galan-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-reserve-edt-2026",
    "https://pdhsports.com/products/adidas-metalbone-reserve-2026-padel-racket",
    "https://www.padel-point.de/products/adidas-metalbone-reserve-padelschlaeger-p0000003700201",
@@ -447,6 +479,7 @@
   ],
   "adidas-metalbone-superlight-2026": [
    "https://allforpadel.com/en/padel-rackets/7487-padel-racket-adidas-metalbone-superlight-2026-8435739405871.html",
+   "https://padelmarket.com/products/adidas-metalbone-superlight-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-superlight-2026",
    "https://pdhsports.com/products/adidas-metalbone-superlight-padel-racket-2026",
    "https://www.padel-point.de/products/adidas-metalbone-superlight-padelschlaeger-00507600314000",
@@ -462,6 +495,7 @@
   ],
   "adidas-metalbone-team-2026": [
    "https://allforpadel.com/en/padel-rackets/7530-padel-racket-adidas-metalbone-team-2026-8435739405857.html",
+   "https://padelmarket.com/products/adidas-metalbone-team-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-team-2026",
    "https://pdhsports.com/products/adidas-metalbone-team-padel-racket-2026",
    "https://www.padelnuestro.com/pala-adidas-metalbone-team-2026-ar2aa3u22",
@@ -471,13 +505,16 @@
    "https://www.zonadepadel.nl/adidas-padel/14024-adidas-metalbone-team-2026.html"
   ],
   "adidas-metalbone-team-3-4-2025": [
+   "https://padelmarket.com/products/adidas-metalbone-team-3-4-2025-pala",
    "https://pdhsports.com/products/adidas-metalbone-team-3-4-padel-racket"
   ],
   "adidas-metalbone-team-light-2024": [
+   "https://padelmarket.com/products/adidas-metalbone-team-light-2024-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-team-light-reed"
   ],
   "adidas-metalbone-team-light-2026": [
    "https://allforpadel.com/en/padel-rackets/7535-padel-racket-adidas-metalbone-team-light-2026-8435739405864.html",
+   "https://padelmarket.com/products/adidas-metalbone-team-light-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-metalbone-team-light-2026",
    "https://padelusa.com/products/adidas-metalbone-team-light-2026-padel-racket",
    "https://pdhsports.com/products/adidas-metalbone-team-light-padel-racket-2026",
@@ -488,6 +525,7 @@
    "https://www.zonadepadel.nl/adidas-padel/14025-adidas-metalbone-team-light-2026.html"
   ],
   "adidas-metalbone-team-light-3-4-2025": [
+   "https://padelmarket.com/products/adidas-metalbone-team-light-3-4-2025-pala",
    "https://pdhsports.com/products/adidas-metalbone-team-light-3-4-padel-racket"
   ],
   "adidas-metalbone-team-zidane": [
@@ -499,6 +537,7 @@
   ],
   "adidas-rx-series-2026": [
    "https://allforpadel.com/en/padel-rackets/7485-padel-racket-adidas-rx-series-2026-8435739406007.html",
+   "https://padelmarket.com/products/adidas-rx-series-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-rx-series-2026",
    "https://pdhsports.com/products/adidas-rx-series-padel-racket-2026",
    "https://www.padel-point.de/products/adidas-rx-series-2026-padelschlaeger-00507600315000",
@@ -507,8 +546,12 @@
    "https://www.streetpadel.com/products/adidas-rx-series-2026-120476-p",
    "https://www.zonadepadel.es/adidas-padel/14056-adidas-rx-series-2026.html"
   ],
+  "adidas-rx-series-light-2024": [
+   "https://padelmarket.com/products/adidas-rx-series-light-2024-pala"
+  ],
   "adidas-rx-series-light-2026": [
    "https://allforpadel.com/en/padel-rackets/7486-padel-racket-adidas-rx-series-light-2026-8435739406014.html",
+   "https://padelmarket.com/products/adidas-rx-series-light-2026-pala",
    "https://padelproshop.com/products/adidas-padel-racket-rx-series-light-2026",
    "https://pdhsports.com/products/adidas-rx-series-light-padel-racket-2026",
    "https://www.padel-point.de/products/adidas-rx-series-light-2026-padelschlaeger-00507600316000",
@@ -518,8 +561,12 @@
    "https://www.zonadepadel.es/adidas-padel/14057-adidas-rx-series-light-2026.html",
    "https://www.zonadepadel.nl/adidas-padel/14057-adidas-rx-series-light-2026.html"
   ],
+  "adidas-rx-series-red-2024": [
+   "https://padelmarket.com/products/adidas-rx-series-red-2024-pala"
+  ],
   "adidas-world-cup-2026-england": [
    "https://allforpadel.com/en/padel-rackets/7458-padel-racket-adidas-2026-world-cup-england-8435739406472.html",
+   "https://padelmarket.com/products/adidas-world-cup-england-2026-pala",
    "https://www.zonadepadel.es/adidas-padel/15067-adidas-world-cup-england-2026.html",
    "https://www.zonadepadel.nl/adidas-padel/15067-adidas-world-cup-england-2026.html"
   ],
@@ -879,6 +926,7 @@
    "https://www.streetpadel.com/products/bullpadel-elite-light-w-mujer-2023-32433-p"
   ],
   "bullpadel-elite-w-2026": [
+   "https://padelmarket.com/products/bullpadel-elite-w-2026-gemma-triay-pala",
    "https://padelusa.com/products/bullpadel-elite-w-2026-padel-racket",
    "https://www.bullpadel.com/es/5688-pala-bullpadel-elite-w-26.html",
    "https://www.padel-point.de/products/bullpadel-elite-w-26-padelschlaeger-14907600244000"
@@ -889,6 +937,9 @@
    "https://www.bullpadel.com/es/5687-pala-bullpadel-flow-legend.html",
    "https://www.zonadepadel.es/bullpadel/13567-bullpadel-flow-legend-2026.html",
    "https://www.zonadepadel.nl/bullpadel/13567-bullpadel-flow-legend-2026.html"
+  ],
+  "bullpadel-flow-legend-2026-alejandra-salazar": [
+   "https://padelmarket.com/products/bullpadel-flow-legend-2026-alejandra-salazar-pala"
   ],
   "bullpadel-flow-legend-2027": [
    "https://www.bullpadel.com/es/6842-pala-bullpadel-flow-27.html",
@@ -907,7 +958,11 @@
    "https://www.streetpadel.com/products/bullpadel-game-woman-119681-p"
   ],
   "bullpadel-hack-03-2024": [
+   "https://padelmarket.com/products/pala-bullpadel-hack-03-2024-paquito-navarro",
    "https://www.streetpadel.com/products/bullpadel-hack-03-24-110861-p"
+  ],
+  "bullpadel-hack-03-comfort-2024": [
+   "https://padelmarket.com/products/bullpadel-hack-03-comfort-2024-pala"
   ],
   "bullpadel-hack-04-2025": [
    "https://padelusa.com/products/bullpadel-hack-04-2025-padel-racket",
@@ -927,6 +982,9 @@
    "https://www.zonadepadel.es/bullpadel/13553-bullpadel-hack-04-2026.html",
    "https://www.zonadepadel.nl/bullpadel/13553-bullpadel-hack-04-2026.html"
   ],
+  "bullpadel-hack-04-2026-paquito-navarro": [
+   "https://padelmarket.com/products/bullpadel-hack-04-26-2026-paquito-navarro-pala"
+  ],
   "bullpadel-hack-04-comfort-2026": [
    "https://padelproshop.com/products/bullpadel-padel-racket-hack-04-comfort-2026",
    "https://www.zonadepadel.es/bullpadel/13555-bullpadel-hack-04-comfort-2026.html",
@@ -936,6 +994,7 @@
    "https://www.bullpadel.com/gb/5676-racket-bullpadel-hack-04-cmf-26.html"
   ],
   "bullpadel-hack-04-hybrid-2025": [
+   "https://padelmarket.com/products/bullpadel-hack-04-hybrid-2025-pala",
    "https://www.padelnuestro.com/bullpadel-hack-04-hybrid-25-113755-p",
    "https://www.streetpadel.com/products/bullpadel-hack-04-hybrid-25-113755-p"
   ],
@@ -949,6 +1008,7 @@
    "https://www.zonadepadel.nl/bullpadel/13554-bullpadel-hack-04-hybrid-2026.html"
   ],
   "bullpadel-hack-04-hybrid-cloud-2026": [
+   "https://padelmarket.com/products/bullpadel-hack-04-hybrid-cloud-2026-paquito-navarro-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-hack-04-hybrid-cloud-paquito-navarro-2026",
    "https://www.padelnuestro.com/bullpadel-hack-04-hybrid-cloud",
    "https://www.streetpadel.com/products/bullpadel-hack-04-hybrid-cloud-120895-p",
@@ -965,7 +1025,11 @@
    "https://www.zonadepadel.es/bullpadel/16147-bullpadel-hack-05-2027.html",
    "https://www.zonadepadel.nl/bullpadel/16147-bullpadel-hack-05-2027.html"
   ],
+  "bullpadel-hack-05-2027-paquito-navarro": [
+   "https://padelmarket.com/products/bullpadel-hack-05-2027-paquito-navarro-pala"
+  ],
   "bullpadel-hack-05-comfort-2027": [
+   "https://padelmarket.com/products/bullpadel-hack-05-comfort-2027-paquito-navarro-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-hack-05-comfort-2027",
    "https://pdhsports.com/products/bullpadel-hack-05-comfort-27-padel-racket",
    "https://www.bullpadel.com/es/6830-pala-bullpadel-hack-05-cmf-27.html",
@@ -974,6 +1038,7 @@
    "https://www.zonadepadel.nl/bullpadel/16149-bullpadel-hack-05-comfort-2027.html"
   ],
   "bullpadel-hack-05-hybrid-2027": [
+   "https://padelmarket.com/products/bullpadel-hack-05-hybrid-2027-paquito-navarro-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-hack-05-hybrid-2027",
    "https://pdhsports.com/products/bullpadel-hack-05-hybrid-27-padel-racket",
    "https://www.bullpadel.com/es/6829-pala-bullpadel-hack-05-hybrid-27.html",
@@ -993,6 +1058,7 @@
    "https://www.zonadepadel.nl/bullpadel/14399-bullpadel-hack-advance-2026.html"
   ],
   "bullpadel-icon-2025": [
+   "https://padelmarket.com/products/bullpadel-icon-2025-juan-martin-diaz-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-icon-2025-juan-m-diaz",
    "https://pdhsports.com/products/bullpadel-icon-cloud-25-padel-racket",
    "https://www.padel-point.de/products/bullpadel-icon-25-14907500145000",
@@ -1011,6 +1077,9 @@
    "https://www.zonadepadel.es/bullpadel/13561-bullpadel-icon-2026.html",
    "https://www.zonadepadel.nl/bullpadel/13561-bullpadel-icon-2026.html"
   ],
+  "bullpadel-icon-2026-juan-martin-diaz": [
+   "https://padelmarket.com/products/bullpadel-icon-2026-juan-martin-diaz-pala"
+  ],
   "bullpadel-icon-2027": [
    "https://padelproshop.com/products/bullpadel-padel-racket-icon-2027",
    "https://pdhsports.com/products/bullpadel-icon-27-padel-racket",
@@ -1019,6 +1088,9 @@
    "https://www.streetpadel.com/products/bullpadel-icon-27-160641-p",
    "https://www.zonadepadel.es/bullpadel/16161-bullpadel-icon-2027.html",
    "https://www.zonadepadel.nl/bullpadel/16161-bullpadel-icon-2027.html"
+  ],
+  "bullpadel-icon-2027-juan-martin-diaz": [
+   "https://padelmarket.com/products/bullpadel-icon-2027-juan-martin-diaz-pala"
   ],
   "bullpadel-impulse-pwr-2026": [
    "https://padelproshop.com/products/shovel-bullpadel-impulse-pwr-2026"
@@ -1032,6 +1104,7 @@
    "https://www.zonadepadel.nl/bullpadel/14351-bullpadel-indiga-boy-2026.html"
   ],
   "bullpadel-indiga-ctr-2026": [
+   "https://padelmarket.com/products/bullpadel-indiga-ctr-2026-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-indiga-ctr-2026",
    "https://www.bullpadel.com/es/5697-pala-bullpadel-indiga-ctr-26.html",
    "https://www.padelnuestro.com/bullpadel-indiga-ctr-26",
@@ -1049,12 +1122,14 @@
    "https://www.streetpadel.com/products/bullpadel-indiga-power-betis-121807-p"
   ],
   "bullpadel-indiga-pwr-2026": [
+   "https://padelmarket.com/products/bullpadel-indiga-pwr-2026-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-indiga-pwr-2026",
    "https://pdhsports.com/products/bullpadel-indiga-pwr-padel-racket-26",
    "https://www.bullpadel.com/es/5696-pala-bullpadel-indiga-pwr-26.html",
    "https://www.padel-point.de/products/bullpadel-indiga-pwr-26-padelschlaeger-14907600254000"
   ],
   "bullpadel-indiga-w-2026": [
+   "https://padelmarket.com/products/bullpadel-indiga-w-2026-pala",
    "https://pdhsports.com/products/bullpadel-indiga-w-padel-racket-26",
    "https://www.bullpadel.com/es/5698-pala-bullpadel-indiga-w-26.html"
   ],
@@ -1067,10 +1142,12 @@
    "https://www.zonadepadel.nl/bullpadel/13794-bullpadel-indiga-woman-2026.html"
   ],
   "bullpadel-ionic-control-2025": [
+   "https://padelmarket.com/products/bullpadel-ionic-control-2025-pala",
    "https://www.padel-point.de/products/bullpadel-ionic-control-25-padelschlaeger-14907500153000",
    "https://www.streetpadel.com/products/bullpadel-ionic-control-2025-113764-p"
   ],
   "bullpadel-ionic-control-2026": [
+   "https://padelmarket.com/products/bullpadel-ionic-control-2026-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-ionic-control-2026",
    "https://www.zonadepadel.es/bullpadel/13574-bullpadel-ionic-control-2026.html",
    "https://www.zonadepadel.nl/bullpadel/13574-bullpadel-ionic-control-2026.html"
@@ -1082,7 +1159,11 @@
    "https://www.padelnuestro.com/bullpadel-ionic-control-26",
    "https://www.streetpadel.com/products/bullpadel-ionic-control-26-120904-p"
   ],
+  "bullpadel-ionic-light-2025": [
+   "https://padelmarket.com/products/bullpadel-ionic-light-2025-pala"
+  ],
   "bullpadel-ionic-light-2026": [
+   "https://padelmarket.com/products/bullpadel-ionic-light-2026-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-ionic-light-2026",
    "https://pdhsports.com/products/bullpadel-ionic-light-26-padel-racket",
    "https://www.bullpadel.com/es/5693-pala-bullpadel-ionic-light-26.html",
@@ -1090,10 +1171,12 @@
    "https://www.zonadepadel.nl/bullpadel/13575-bullpadel-ionic-light-2026.html"
   ],
   "bullpadel-ionic-power-2025": [
+   "https://padelmarket.com/products/bullpadel-ionic-power-2025-javi-leal-pala",
    "https://www.padel-point.de/products/bullpadel-ionic-power-25-padelschlaeger-14907500152000",
    "https://www.streetpadel.com/products/bullpadel-ionic-power-2025-113766-p"
   ],
   "bullpadel-ionic-power-2026": [
+   "https://padelmarket.com/products/bullpadel-ionic-power-2026-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-ionic-power-2026",
    "https://pdhsports.com/products/bullpadel-ionic-power-26-padel-racket",
    "https://www.bullpadel.com/es/5691-pala-bullpadel-ionic-power-26.html",
@@ -1103,6 +1186,9 @@
    "https://www.zonadepadel.es/bullpadel/13573-bullpadel-ionic-power-2026.html",
    "https://www.zonadepadel.nl/bullpadel/13573-bullpadel-ionic-power-2026.html"
   ],
+  "bullpadel-k2-power-2025": [
+   "https://padelmarket.com/products/bullpadel-k2-power-2025-pala"
+  ],
   "bullpadel-neuron-02-2026": [
    "https://padelproshop.com/products/bullpadel-padel-racket-neuron-02-2026",
    "https://padelusa.com/products/bullpadel-neuron-02-2026-padel-racket",
@@ -1110,6 +1196,9 @@
    "https://www.padelnuestro.com/bullpadel-neuron-02-494402",
    "https://www.zonadepadel.es/bullpadel/13556-bullpadel-neuron-02-2026.html",
    "https://www.zonadepadel.nl/bullpadel/13556-bullpadel-neuron-02-2026.html"
+  ],
+  "bullpadel-neuron-02-2026-fede-chingotto": [
+   "https://padelmarket.com/products/bullpadel-neuron-02-2026-fede-chingotto-pala"
   ],
   "bullpadel-neuron-02-2027": [
    "https://padelproshop.com/products/bullpadel-padel-racket-neuron-02-2027",
@@ -1121,7 +1210,11 @@
    "https://www.zonadepadel.es/bullpadel/16155-bullpadel-neuron-02-2027.html",
    "https://www.zonadepadel.nl/bullpadel/16155-bullpadel-neuron-02-2027.html"
   ],
+  "bullpadel-neuron-02-2027-fede-chingotto": [
+   "https://padelmarket.com/products/bullpadel-neuron-02-2027-fede-chingotto-pala"
+  ],
   "bullpadel-neuron-02-cloud-2026": [
+   "https://padelmarket.com/products/bullpadel-neuron-02-cloud-2026-fede-chingotto-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-neuron-02-cloud-fede-chingotto-2026",
    "https://www.padel-point.de/products/bullpadel-neuron-02-cloud-padelschlaeger-14907600248000",
    "https://www.padelnuestro.com/bullpadel-neuron-02-cloud",
@@ -1130,6 +1223,7 @@
    "https://www.zonadepadel.nl/bullpadel/13571-bullpadel-neuron-02-cloud-2026.html"
   ],
   "bullpadel-neuron-02-edge-2026": [
+   "https://padelmarket.com/products/bullpadel-neuron-02-edge-2026-fede-chingotto-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-neuron-02-edge-2026",
    "https://padelusa.com/products/bullpadel-neuron-02-edge-2026-padel-racket",
    "https://www.bullpadel.com/es/5685-pala-bullpadel-neuron-02-edge.html",
@@ -1137,6 +1231,7 @@
    "https://www.zonadepadel.nl/bullpadel/13558-bullpadel-neuron-02-edge-2026.html"
   ],
   "bullpadel-neuron-02-edge-2027": [
+   "https://padelmarket.com/products/bullpadel-neuron-02-edge-2027-fede-chingotto-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-neuron-02-edge-2027",
    "https://pdhsports.com/products/bullpadel-neuron-02-edge-27-padel-racket",
    "https://www.bullpadel.com/es/6837-pala-bullpadel-neuron-02-edge-27.html",
@@ -1153,13 +1248,29 @@
    "https://www.bullpadel.com/es/6425-pala-bullpadel-neuron-02-edge-bruselas-26.html"
   ],
   "bullpadel-neuron-02-edge-comfort-2027": [
+   "https://padelmarket.com/products/bullpadel-neuron-02-edge-comfort-2027-fede-chingotto-pala",
    "https://pdhsports.com/products/bullpadel-neuron-02-edge-comfort-27-padel-racket",
    "https://www.zonadepadel.es/bullpadel/16156-bullpadel-neuron-02-edge-comfort-2027.html",
    "https://www.zonadepadel.nl/bullpadel/16156-bullpadel-neuron-02-edge-comfort-2027.html"
   ],
+  "bullpadel-neuron-2024": [
+   "https://padelmarket.com/products/bullpadel-neuron-2024-chingotto-pala"
+  ],
+  "bullpadel-neuron-2025-fede-chingotto": [
+   "https://padelmarket.com/products/bullpadel-neuron-2025-fede-chingotto-pala"
+  ],
   "bullpadel-neuron-25": [
    "https://www.padelnuestro.com/bullpadel-neuron-25-113768-p",
    "https://www.streetpadel.com/products/bullpadel-neuron-25-113768-p"
+  ],
+  "bullpadel-nitro-control-2027": [
+   "https://padelmarket.com/products/bullpadel-nitro-control-2027-pala"
+  ],
+  "bullpadel-nitro-power-2027": [
+   "https://padelmarket.com/products/bullpadel-nitro-power-2027-pala"
+  ],
+  "bullpadel-nitro-woman-2027": [
+   "https://padelmarket.com/products/bullpadel-nitro-woman-2027-pala"
   ],
   "bullpadel-pearl-2026": [
    "https://padelproshop.com/products/bullpadel-padel-racket-pearl-bea-gonzalez-2026",
@@ -1180,6 +1291,9 @@
    "https://www.zonadepadel.es/bullpadel/16060-bullpadel-pearl-2027.html",
    "https://www.zonadepadel.nl/bullpadel/16060-bullpadel-pearl-2027.html"
   ],
+  "bullpadel-pearl-2027-bea-gonzalez": [
+   "https://padelmarket.com/products/pala-bullpadel-pearl-bea-gonzalez-2027"
+  ],
   "bullpadel-vertex-03-cmf-x-series": [
    "https://www.padelnuestro.com/pala-bullpadel-vertex-03-cmf-xseries-494314-smu",
    "https://www.streetpadel.com/products/bullpadel-vertex-03-cmf-x-series-119683-p"
@@ -1198,6 +1312,9 @@
    "https://www.zonadepadel.es/bullpadel/10839-bullpadel-vertex-04-2025.html",
    "https://www.zonadepadel.nl/bullpadel/10839-bullpadel-vertex-04-2025.html"
   ],
+  "bullpadel-vertex-04-2025-juan-tello": [
+   "https://padelmarket.com/products/bullpadel-vertex-04-2025-juan-tello-pala"
+  ],
   "bullpadel-vertex-04-comfort-2024": [
    "https://www.padelnuestro.com/bullpadel-vertex-04-comfort-110866-p"
   ],
@@ -1205,12 +1322,21 @@
    "https://www.padelnuestro.com/bullpadel-vertex-04-comfort-110866-p",
    "https://www.streetpadel.com/products/bullpadel-vertex-04-comfort-110866-p"
   ],
+  "bullpadel-vertex-04-mx-2024": [
+   "https://padelmarket.com/products/pala-bullpadel-vertex-04-mexico-2024"
+  ],
+  "bullpadel-vertex-04-woman-2024": [
+   "https://padelmarket.com/products/bullpadel-vertex-04-woman-2024-delfi-brea-pala"
+  ],
   "bullpadel-vertex-05-2026": [
    "https://padelproshop.com/products/bullpadel-padel-racket-vertex-05-2026",
    "https://padelusa.com/products/bullpadel-vertex-05-2026-padel-racket",
    "https://www.bullpadel.com/es/5677-pala-bullpadel-vertex-05.html",
    "https://www.zonadepadel.es/bullpadel/13548-bullpadel-vertex-05-2026.html",
    "https://www.zonadepadel.nl/bullpadel/13548-bullpadel-vertex-05-2026.html"
+  ],
+  "bullpadel-vertex-05-2026-juan-tello": [
+   "https://padelmarket.com/products/bullpadel-vertex-05-2026-juan-tello-pala"
   ],
   "bullpadel-vertex-05-2027": [
    "https://padelproshop.com/products/bullpadel-padel-racket-vertex-05-2027",
@@ -1221,6 +1347,9 @@
    "https://www.streetpadel.com/products/bullpadel-vertex-05-120910-p",
    "https://www.zonadepadel.es/bullpadel/16150-bullpadel-vertex-05-2027.html",
    "https://www.zonadepadel.nl/bullpadel/16150-bullpadel-vertex-05-2027.html"
+  ],
+  "bullpadel-vertex-05-2027-juan-tello": [
+   "https://padelmarket.com/products/bullpadel-vertex-05-2027-juan-tello-pala"
   ],
   "bullpadel-vertex-05-argentina-26": [
    "https://www.bullpadel.com/es/6634-pala-bullpadel-vertex-05-argentina-26.html"
@@ -1236,6 +1365,9 @@
    "https://www.zonadepadel.es/bullpadel/13549-bullpadel-vertex-05-geo-2026.html",
    "https://www.zonadepadel.nl/bullpadel/13549-bullpadel-vertex-05-geo-2026.html"
   ],
+  "bullpadel-vertex-05-geo-2026-pablo-cardona": [
+   "https://padelmarket.com/products/bullpadel-vertex-05-geo-2026-pablo-cardona-pala"
+  ],
   "bullpadel-vertex-05-geo-2027": [
    "https://padelproshop.com/products/bullpadel-padel-racket-vertex-05-geo-2027",
    "https://pdhsports.com/products/bullpadel-vertex-05-geo-27-padel-racket",
@@ -1246,7 +1378,11 @@
    "https://www.zonadepadel.es/bullpadel/16151-bullpadel-vertex-05-geo-2027.html",
    "https://www.zonadepadel.nl/bullpadel/16151-bullpadel-vertex-05-geo-2027.html"
   ],
+  "bullpadel-vertex-05-geo-2027-pablo-cardona": [
+   "https://padelmarket.com/products/bullpadel-vertex-05-geo-2027-pablo-cardona-pala"
+  ],
   "bullpadel-vertex-05-hybrid-2026": [
+   "https://padelmarket.com/products/bullpadel-vertex-05-hyb-2026-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-vertex-05-hybrid-2026",
    "https://padelusa.com/products/bullpadel-vertex-05-hybrid-2026-padel-racket",
    "https://www.padelnuestro.com/bullpadel-vertex-05-hybrid",
@@ -1254,6 +1390,7 @@
    "https://www.zonadepadel.nl/bullpadel/13550-bullpadel-vertex-05-hybrid-2026.html"
   ],
   "bullpadel-vertex-05-hybrid-2027": [
+   "https://padelmarket.com/products/bullpadel-vertex-05-hybrid-2027-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-vertex-05-hybrid-2027",
    "https://pdhsports.com/products/bullpadel-vertex-05-hybrid-27-padel-racket",
    "https://www.bullpadel.com/es/6832-pala-bullpadel-vertex-05-hybrid-27.html",
@@ -1267,6 +1404,7 @@
    "https://www.bullpadel.com/es/6426-pala-bullpadel-vertex-05-light-bruselas-26.html"
   ],
   "bullpadel-vertex-05-w-2026": [
+   "https://padelmarket.com/products/bullpadel-vertex-w-05-2026-delfi-brea-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-vertex-05-w-cloud-delfi-brea-2026",
    "https://padelproshop.com/products/schlusselanhanger-bullpadel-vertex-05-w-2026",
    "https://padelusa.com/products/bullpadel-vertex-05-w-2026-padel-racket",
@@ -1295,6 +1433,9 @@
    "https://www.zonadepadel.es/bullpadel/14397-bullpadel-vertex-advance-2026.html",
    "https://www.zonadepadel.nl/bullpadel/14397-bullpadel-vertex-advance-2026.html"
   ],
+  "bullpadel-wonder-2026-claudia-fernandez": [
+   "https://padelmarket.com/products/bullpadel-wonder-2026-claudia-fernandez-pala"
+  ],
   "bullpadel-wonder-2027": [
    "https://padelproshop.com/products/bullpadel-padel-racket-wonder-2027",
    "https://pdhsports.com/products/bullpadel-wonder-27-padel-racket",
@@ -1303,11 +1444,21 @@
    "https://www.zonadepadel.es/bullpadel/16162-bullpadel-wonder-2027.html",
    "https://www.zonadepadel.nl/bullpadel/16162-bullpadel-wonder-2027.html"
   ],
+  "bullpadel-wonder-2027-claudia-fernandez": [
+   "https://padelmarket.com/products/bullpadel-wonder-2027-claudia-fernandez-pala"
+  ],
+  "bullpadel-xplo-02-2027-martin-di-nenno": [
+   "https://padelmarket.com/products/bullpadel-xplo-02-2027-martin-di-nenno-pala"
+  ],
   "bullpadel-xplo-02-comfort-2027": [
+   "https://padelmarket.com/products/bullpadel-xplo-02-comfort-2027-martin-di-nenno-pala",
    "https://padelproshop.com/products/bullpadel-padel-racket-xplo-02-comfort-2027",
    "https://www.streetpadel.com/products/bullpadel-xplo-02-comfort-27-160648-p",
    "https://www.zonadepadel.es/bullpadel/16159-bullpadel-xplo-02-comfort-2027.html",
    "https://www.zonadepadel.nl/bullpadel/16159-bullpadel-xplo-02-comfort-2027.html"
+  ],
+  "bullpadel-xplo-2025-di-nenno": [
+   "https://padelmarket.com/products/bullpadel-xplo-2025-di-nenno-pala"
   ],
   "bullpadel-xplo-2026": [
    "https://padelproshop.com/products/bullpadel-padel-racket-xplo-2026",
@@ -1317,6 +1468,9 @@
    "https://www.streetpadel.com/products/bullpadel-xplo-26-120920-p",
    "https://www.zonadepadel.es/bullpadel/13559-bullpadel-xplo-2026.html",
    "https://www.zonadepadel.nl/bullpadel/13559-bullpadel-xplo-2026.html"
+  ],
+  "bullpadel-xplo-2026-martin-di-nenno": [
+   "https://padelmarket.com/products/bullpadel-xplo-2026-martin-di-nenno-pala"
   ],
   "bullpadel-xplo-2027": [
    "https://padelproshop.com/products/racchetta-da-padel-bullpadel-xplo022027",
@@ -2074,16 +2228,21 @@
    "https://www.zonadepadel.nl/joma/15098-joma-valkiria-pro-soft-zwart-2026.html"
   ],
   "kombat-arenal-2025": [
-   "https://kombatpadel.com/products/kombat-arenal-25"
+   "https://kombatpadel.com/products/kombat-arenal-25",
+   "https://padelmarket.com/products/kombat-arenal-2025-pala"
   ],
   "kombat-delta-force-mkiii-2024": [
    "https://kombatpadel.com/products/kombat-delta-force-mkiii"
+  ],
+  "kombat-etna-2025": [
+   "https://padelmarket.com/products/kombat-etna-2025-pala"
   ],
   "kombat-fuji-2025": [
    "https://kombatpadel.com/products/kombat-fuji-25"
   ],
   "kombat-galeras-2025": [
-   "https://kombatpadel.com/products/kombat-galeras-25"
+   "https://kombatpadel.com/products/kombat-galeras-25",
+   "https://padelmarket.com/products/kombat-galeras-2025-pala"
   ],
   "kombat-geo": [
    "https://kombatpadel.com/products/kombat-geo",
@@ -2098,6 +2257,7 @@
   ],
   "kombat-krakatoa-2025": [
    "https://kombatpadel.com/products/kombat-krakatoa-25",
+   "https://padelmarket.com/products/kombat-krakatoa-2025-pala",
    "https://www.padelnuestro.com/kombat-krakatoa-115024-p"
   ],
   "kombat-legend-hunter-2026": [
@@ -2114,6 +2274,7 @@
   ],
   "kombat-osorno-2025": [
    "https://kombatpadel.com/products/kombat-osorno-25",
+   "https://padelmarket.com/products/kombat-osorno-2025-by-manu-martin-pala",
    "https://www.padelnuestro.com/kombat-osorno-115025-p"
   ],
   "kombat-sas-2024": [
@@ -2123,10 +2284,12 @@
    "https://kombatpadel.com/products/kombat-sas-control-ii"
   ],
   "kombat-teide-2025": [
-   "https://kombatpadel.com/products/kombat-teide-25"
+   "https://kombatpadel.com/products/kombat-teide-25",
+   "https://padelmarket.com/products/kombat-teide-2025-pala"
   ],
   "kombat-vesubio-2025": [
    "https://kombatpadel.com/products/kombat-vesubio-25",
+   "https://padelmarket.com/products/kombat-vesubio-2025-by-manu-martin-pala",
    "https://www.padelnuestro.com/kombat-vesubio-115027-p"
   ],
   "kuikma-hybrid-pro-coki-nieto": [
@@ -2295,6 +2458,7 @@
    "https://www.streetpadel.com/products/nox-at10-genius-18k-agustin-tapia-2024-110805-p"
   ],
   "nox-at10-genius-18k-agustin-tapia-2024": [
+   "https://padelmarket.com/products/nox-at10-genius-18k-2024-agustin-tapia-pala",
    "https://padelproshop.com/products/nox-padel-racket-at10-genius-18k-agustin-tapia-2024",
    "https://www.padelnuestro.com/nox-at10-genius-18k-agustin-tapia-2024-110805-p",
    "https://www.streetpadel.com/en/products/nox-at10-genius-18k-agustin-tapia-2024-110805-p"
@@ -2346,6 +2510,7 @@
   ],
   "nox-at10-pro-cup-hard-2026": [
    "https://noxsport.com/products/pala-at10-pro-cup-hard-2026-by-agustin-tapia",
+   "https://padelmarket.com/products/nox-at10-pro-cup-hard-2026-by-agustin-tapia-pala",
    "https://padelproshop.com/products/nox-padel-racket-at10-pro-cup-hard-by-agustin-tapia-2026",
    "https://padelusa.com/products/nox-at10-pro-cup-hard-padel-racket",
    "https://pdhsports.com/products/nox-at10-pro-cup-hard-agustin-tapia-padel-racket-26",
@@ -2358,6 +2523,7 @@
   ],
   "nox-at10-pro-cup-soft-2026": [
    "https://noxsport.com/products/pala-at10-pro-cup-soft-2026-by-agustin-tapia",
+   "https://padelmarket.com/products/nox-at10-pro-cup-soft-2026-by-agustin-tapia-pala",
    "https://padelproshop.com/products/nox-padel-racket-at10-pro-cup-soft-2026",
    "https://padelusa.com/products/nox-at10-pro-cup-soft-padel-racket",
    "https://pdhsports.com/products/nox-at10-pro-cup-soft-agustin-tapia-padel-racket-26",
@@ -2375,6 +2541,7 @@
   ],
   "nox-ea10-ventus-attack-12k-xtreme-2026": [
    "https://noxsport.com/products/ea10-ventus-attack-12k-xtrem-by-edu-alonso",
+   "https://padelmarket.com/products/nox-ea10-ventus-attack-12k-xtreme-2026-by-edu-alonso-pala",
    "https://padelusa.com/products/nox-ea10-ventus-attack-12k-xtreme-padel-racket",
    "https://pdhsports.com/products/nox-ea10-ventus-attack-12k-xtreme-edu-alonso-padel-racket-26",
    "https://www.padelnuestro.com/nox-ea10-ventus-attack-12k-xtreme-by-edu-alonso-2026",
@@ -2388,6 +2555,7 @@
   ],
   "nox-ea10-ventus-hybrid-12k-xtreme-2026": [
    "https://noxsport.com/products/ea10-ventus-hybrid-12k-xtrem-by-edu-alonso",
+   "https://padelmarket.com/products/nox-ea10-ventus-hybrid-12k-xtreme-2026-by-edu-alonso-pala",
    "https://padelusa.com/products/nox-ea10-ventus-hybrid-12k-xtreme-padel-racket",
    "https://pdhsports.com/products/nox-ea10-ventus-hybrid-12k-xtreme-edu-alonso-padel-racket-26",
    "https://www.padelnuestro.com/nox-ea10-ventus-hybrid-12k-xtreme-by-edu-alonso-2026"
@@ -2397,6 +2565,7 @@
   ],
   "nox-equation-hard-advanced-2026": [
    "https://noxsport.com/products/pala-equation-hard-advanced",
+   "https://padelmarket.com/products/nox-equation-hard-advanced-2026-pala",
    "https://padelproshop.com/products/nox-padel-racket-equation-hard-advanced-2026",
    "https://pdhsports.com/products/nox-equation-hard-advanced-padel-racket-26",
    "https://www.zonadepadel.es/nox/13786-nox-equation-hard-advanced-2026.html",
@@ -2405,6 +2574,7 @@
   "nox-equation-hard-advanced-2027": [
    "https://noxsport.com/products/equation-hard-advanced-2027",
    "https://noxsport.com/products/pala-equation-hard-advanced",
+   "https://padelmarket.com/products/nox-equation-hard-advanced-2027-pala",
    "https://padelproshop.com/products/nox-padel-racket-equation-hard-advanced-2027",
    "https://padelusa.com/products/nox-equation-hard-advanced-2027",
    "https://pdhsports.com/products/nox-equation-hard-advanced-padel-racket-2027",
@@ -2417,9 +2587,13 @@
   "nox-equation-lady-advanced-2024": [
    "https://padelproshop.com/products/nox-padel-racket-equation-lady-advanced-series-exclusive-padelproshop"
   ],
+  "nox-equation-soft-advanced-2026": [
+   "https://padelmarket.com/products/nox-equation-soft-advanced-2026-pala"
+  ],
   "nox-equation-soft-advanced-2027": [
    "https://noxsport.com/products/equation-soft-advanced-2027",
    "https://noxsport.com/products/pala-equation-soft-advanced",
+   "https://padelmarket.com/products/nox-equation-soft-advanced-2027-pala",
    "https://padelproshop.com/products/nox-padel-racket-equation-soft-advanced-2027",
    "https://padelusa.com/products/nox-equation-soft-advanced-2027",
    "https://pdhsports.com/products/nox-equation-soft-advanced-padel-racket-2027",
@@ -2429,11 +2603,16 @@
    "https://www.zonadepadel.es/nox/16306-nox-equation-soft-advanced-2027.html",
    "https://www.zonadepadel.nl/nox/16306-nox-equation-soft-advanced-2027.html"
   ],
+  "nox-future-attack-12k-alum-2025": [
+   "https://padelmarket.com/products/nox-future-attack-12k-alum-2025-pala"
+  ],
   "nox-future-control-12k-alum-2025": [
+   "https://padelmarket.com/products/nox-future-control-12k-alum-2025-pala",
    "https://www.zonadepadel.es/nox/13121-nox-future-control-12k-alum-2025.html",
    "https://www.zonadepadel.nl/nox/13121-nox-future-control-12k-alum-2025.html"
   ],
   "nox-future-hybrid-12k-alum-2025": [
+   "https://padelmarket.com/products/nox-future-hybrid-12k-alum-2025-pala",
    "https://www.zonadepadel.es/nox/13119-nox-future-hybrid-12k-alum-2025.html",
    "https://www.zonadepadel.nl/nox/13119-nox-future-hybrid-12k-alum-2025.html"
   ],
@@ -2482,6 +2661,7 @@
   ],
   "nox-ml10-pro-cup-coorp-2027": [
    "https://noxsport.com/products/ml10-pro-cup-coorp-miguel-lamperti-2027",
+   "https://padelmarket.com/products/nox-ml10-pro-cup-coorp-2027-by-miguel-lamperti-pala",
    "https://padelproshop.com/products/nox-padel-racket-ml10-pro-cup-coorp-by-miguel-lamperti-2027",
    "https://pdhsports.com/products/nox-ml10-pro-cup-coorp-miguel-lamperti-padel-racket-2027",
    "https://www.zonadepadel.es/nox/16302-nox-ml10-pro-cup-coorp-by-miguel-lamperti-2027.html",
@@ -2489,6 +2669,7 @@
   ],
   "nox-ml10-pro-cup-rough-2027": [
    "https://noxsport.com/products/ml10-pro-cup-rough-miguel-lamperti-2027",
+   "https://padelmarket.com/products/nox-ml10-pro-cup-rough-surface-2027-by-miguel-lamperti-pala",
    "https://padelproshop.com/products/nox-padel-racket-ml10-pro-cup-rough-by-miguel-lamperti-2027",
    "https://pdhsports.com/products/nox-ml10-pro-cup-rough-miguel-lamperti-padel-racket-2027",
    "https://www.zonadepadel.es/nox/16303-nox-ml10-pro-cup-rough-by-miguel-lamperti-2027.html",
@@ -2509,6 +2690,7 @@
   ],
   "nox-ml10-ventus-control-3k-2026": [
    "https://noxsport.com/products/pala-ml10-ventus-3k-by-miguel-lamperti",
+   "https://padelmarket.com/products/nox-ml10-ventus-control-3k-2026-by-miguel-lamperti-pala",
    "https://padelproshop.com/products/nox-padel-racket-ml10-ventus-control-3k-by-miguel-lamperti-2026",
    "https://padelusa.com/products/nox-ml10-ventus-control-3k-padel-racket",
    "https://www.padelnuestro.com/nox-ml10-ventus-control-3k-by-miguel-lamperti-2026",
@@ -2517,6 +2699,9 @@
   ],
   "nox-ml10-ventus-control-3k-2027-miguel-lamperti": [
    "https://padelproshop.com/products/nox-padel-racket-ml10-ventus-control-3k-by-miguel-lamperti-2027"
+  ],
+  "nox-nerbo-12k-2026": [
+   "https://padelmarket.com/products/nox-nerbo-12k-2026-pala"
   ],
   "nox-nextgen-pro-attack-12k-2026": [
    "https://noxsport.com/products/pala-nextgen-pro-attack-12k-nfa-series",
@@ -2536,8 +2721,12 @@
   "nox-nextgen-pro-hybrid-12k-nfa-series": [
    "https://noxsport.com/products/pala-nextgen-pro-hybrid-12k-nfa-series"
   ],
+  "nox-nextgen-pro-hybrid-3k-2025": [
+   "https://padelmarket.com/products/nox-nextgen-pro-hybrid-3k-2025-pala"
+  ],
   "nox-pro-cup-hard-2027": [
    "https://noxsport.com/products/pro-cup-hard-agustin-tapia-2027",
+   "https://padelmarket.com/products/nox-pro-cup-hard-2027-by-agustin-tapia-pala",
    "https://padelusa.com/products/nox-pro-cup-hard-2027-by-agustin-tapia",
    "https://pdhsports.com/products/nox-pro-cup-hard-agustin-tapia-padel-racket-2027",
    "https://www.padelnuestro.com/nox-pro-cup-hard-agustin-tapia-2027-162313-p",
@@ -2546,6 +2735,7 @@
   ],
   "nox-pro-cup-soft-2027": [
    "https://noxsport.com/products/pro-cup-soft-agustin-tapia-2027",
+   "https://padelmarket.com/products/nox-pro-cup-soft-2027-by-agustin-tapia-pala",
    "https://padelusa.com/products/nox-pro-cup-soft-2027-by-agustin-tapia",
    "https://pdhsports.com/products/nox-pro-cup-soft-agustin-tapia-padel-racket-2027",
    "https://www.padelnuestro.com/nox-pro-cup-soft-by-agustin-tapia-2027-162315-p",
@@ -2583,6 +2773,7 @@
   ],
   "nox-ventus-hybrid-12k-lite-2026": [
    "https://noxsport.com/products/pala-ventus-12k-hybrid-lite",
+   "https://padelmarket.com/products/nox-ventus-hybrid-12k-lite-2026-pala",
    "https://padelproshop.com/products/nox-padel-racket-ventus-hybrid-12k-lite-2026",
    "https://padelusa.com/products/nox-ventus-hybrid-12k-lite-padel-racket",
    "https://pdhsports.com/products/nox-ventus-12k-hybrid-lite-padel-racket-26",
@@ -2592,6 +2783,7 @@
   "nox-ventus-hybrid-12k-lite-2027": [
    "https://noxsport.com/products/pala-ventus-12k-hybrid-lite",
    "https://noxsport.com/products/ventus-12k-hybrid-lite-2027",
+   "https://padelmarket.com/products/nox-ventus-12k-hybrid-lite-2027-pala",
    "https://padelproshop.com/products/nox-padel-racket-ventus-hybrid-12k-lite-2027",
    "https://padelusa.com/products/nox-ventus-hybrid-12k-lite-2027",
    "https://pdhsports.com/products/nox-ventus-hybrid-12k-lite-padel-racket-2027",
@@ -2603,6 +2795,7 @@
   ],
   "nox-ventus-hybrid-12k-xtrem-2027": [
    "https://noxsport.com/products/ventus-hybrid-12k-xtrem-edu-alonso-2027",
+   "https://padelmarket.com/products/nox-ventus-hybrid-12k-xtrem-2027-by-edu-alonso-pala",
    "https://padelusa.com/products/nox-ventus-hybrid-12k-xtrem-2027-by-edu-alonso",
    "https://www.padelnuestro.com/pala-nox-ventus-hybrid-12k-xtrem-by-edu-alonso-paventush1227-162309-p",
    "https://www.streetpadel.com/en/products/nox-ventus-hybrid-12k-xtrem-by-edu-alonso-162309-p",
@@ -2612,6 +2805,7 @@
   ],
   "nox-vk10-ventus-control-12k-2026": [
    "https://noxsport.com/products/pala-vk10-ventus-12k-by-aranzazu-osoro",
+   "https://padelmarket.com/products/nox-vk10-ventus-control-12k-2026-by-aranzazu-osoro-pala",
    "https://padelproshop.com/products/nox-padel-racket-vk10-ventus-control-12k-by-aranzazu-osoro-2026",
    "https://padelusa.com/products/nox-vk10-ventus-control-12k-padel-racket",
    "https://www.padel-point.de/products/nox-vk10-ventus-control-12k-padelschlaeger-p0000001211701",
@@ -2624,8 +2818,12 @@
   "nox-vk10-ventus-control-12k-2027-aranzazu-osoro": [
    "https://padelproshop.com/products/nox-padel-racket-vk10-ventus-control-12k-by-aranzazu-osoro-2027"
   ],
+  "nox-x-auro-2026": [
+   "https://padelmarket.com/products/nox-x-auro-2026-pala"
+  ],
   "nox-x-hero-blue": [
    "https://noxsport.com/products/pala-x-hero-blue",
+   "https://padelmarket.com/products/nox-x-hero-blue-2026-pala",
    "https://padelproshop.com/products/nox-padel-racket-x-hero-blue-2026",
    "https://pdhsports.com/products/nox-x-hero-padel-racket-26-blue",
    "https://www.padel-point.de/products/nox-x-hero-blue-padelschlaeger-p0000001210801",
@@ -2635,6 +2833,7 @@
   ],
   "nox-x-hero-red-2026": [
    "https://noxsport.com/products/pala-x-hero-red",
+   "https://padelmarket.com/products/nox-x-hero-red-2026-pala",
    "https://padelproshop.com/products/nox-padel-racket-x-hero-red-2026",
    "https://pdhsports.com/products/nox-x-hero-padel-racket-26-red",
    "https://www.padel-point.de/products/nox-x-hero-red-padelschlaeger-p0000001211901",
@@ -2669,6 +2868,7 @@
   ],
   "nox-x-zero-blue-2026": [
    "https://noxsport.com/products/pala-x-zero-blue",
+   "https://padelmarket.com/products/nox-x-zero-blue-2026-pala",
    "https://padelproshop.com/products/nox-padel-racket-x-zero-blue-2026",
    "https://pdhsports.com/products/nox-x-zero-padel-racket-26-blue",
    "https://www.padel-point.de/products/nox-x-zero-blue-padelschlaeger-p0000001211401",
@@ -2678,6 +2878,7 @@
   ],
   "nox-x-zero-red-2026": [
    "https://noxsport.com/products/pala-x-zero-red",
+   "https://padelmarket.com/products/nox-x-zero-red-2026-pala",
    "https://padelproshop.com/products/nox-padel-racket-x-zero-red-2026",
    "https://pdhsports.com/products/nox-x-zero-padel-racket-26-red",
    "https://www.padel-point.de/products/nox-x-zero-red-padelschlaeger-p0000001212001",
@@ -2787,6 +2988,7 @@
    "https://www.zonadepadel.es/royal-padel/11597-royal-padel-35-aniversario-light-2025.html"
   ],
   "royal-padel-36-aniversario-light": [
+   "https://padelmarket.com/products/royal-padel-36-aniversario-light-2026-pala",
    "https://royalpadel.com/product/royal-padel-36-aniversario-light/",
    "https://www.padelnuestro.com/pala-royal-padel-rp-36-aniversario-light-2026",
    "https://www.streetpadel.com/en/products/royal-padel-36-aniversario-light-122258-p",
@@ -2794,6 +2996,7 @@
    "https://www.zonadepadel.es/royal-padel/13907-royal-padel-36-aniversario-light-2026.html"
   ],
   "royal-padel-36-aniversario-poly": [
+   "https://padelmarket.com/products/royal-padel-36-aniversario-poly-2026-pala",
    "https://royalpadel.com/product/royal-padel-36-aniversario-poly/",
    "https://www.padelnuestro.com/pala-royal-padel-rp-36-aniversario-poly-2026",
    "https://www.streetpadel.com/products/royal-padel-rp-36-aniversario-poly-2026-122259-p",
@@ -2804,6 +3007,7 @@
    "https://royalpadel.com/product/rp-efe-xtreme-2026/"
   ],
   "royal-padel-europe-lite-2026": [
+   "https://padelmarket.com/products/royal-padel-europe-lite-2026-pala",
    "https://www.zonadepadel.es/royal-padel/14949-royal-padel-europe-lite-2026.html",
    "https://www.zonadepadel.nl/royal-padel/14949-royal-padel-europe-lite-2026.html"
   ],
@@ -2832,6 +3036,7 @@
    "https://www.streetpadel.com/products/royal-padel-rp-jpn-pro-red-122264-p"
   ],
   "royal-padel-m27-light-2026": [
+   "https://padelmarket.com/products/royal-padel-m27-light-2026-pala",
    "https://royalpadel.com/product/royal-padel-m27-light-2026/",
    "https://www.padelnuestro.com/pala-royal-padel-m27-light-2026",
    "https://www.streetpadel.com/en/products/royal-padel-m27-light-2026-122254-p",
@@ -2840,6 +3045,7 @@
    "https://www.zonadepadel.nl/royal-padel/13915-royal-padel-m27-light-2026.html"
   ],
   "royal-padel-m27-poly-2026": [
+   "https://padelmarket.com/products/royal-padel-m27-poly-2026-pala",
    "https://royalpadel.com/product/royal-padel-m27-poly-2026/",
    "https://www.padelnuestro.com/pala-royal-padel-m27-poly-2026",
    "https://www.streetpadel.com/en/products/royal-padel-m27-poly-2026-122255-p",
@@ -2868,6 +3074,7 @@
    "https://www.zonadepadel.nl/royal-padel/13757-royal-padel-r-control-2026.html"
   ],
   "royal-padel-r30-golden-white": [
+   "https://padelmarket.com/products/royal-padel-r30-golden-white-2026-pala",
    "https://royalpadel.com/product/royal-padel-r30-golden-white/",
    "https://www.padelnuestro.com/pala-royal-padel-rp-r30-golden-white",
    "https://www.streetpadel.com/en/products/royal-padel-rp-r30-golden-white-122265-p",
@@ -3003,6 +3210,7 @@
    "https://www.zonadepadel.nl/siux/11732-siux-diablo-4-go-2025.html"
   ],
   "siux-diablo-pro-2026-night-blue": [
+   "https://padelmarket.com/products/siux-diablo-pro-2026-night-blue-pala",
    "https://padelproshop.com/products/siux-padel-racket-diablo-pro-2026-night-blue",
    "https://padelusa.com/products/siux-diablo-pro-2026-night-blue-padel-racket",
    "https://siuxpadel.com/products/siux-diablo-pro-2026-night-blue",
@@ -3014,6 +3222,7 @@
    "https://www.zonadepadel.nl/siux/13931-siux-diablo-pro-night-blue-2026.html"
   ],
   "siux-diablo-pro-2026-royal-blue": [
+   "https://padelmarket.com/products/siux-diablo-pro-2026-royal-blue-pala",
    "https://padelproshop.com/products/pala-siux-diablo-pro-2026-royal-blue",
    "https://padelproshop.com/products/siux-padel-racket-diablo-pro-2026-royal-blue-tino-libaak",
    "https://padelusa.com/products/siux-diablo-pro-2026-royal-blue-padel-racket",
@@ -3032,6 +3241,9 @@
    "https://www.streetpadel.com/products/siux-diablo-pro-4-2025-112633-p",
    "https://www.zonadepadel.es/siux/11730-siux-diablo-4-pro-2025.html",
    "https://www.zonadepadel.nl/siux/11730-siux-diablo-4-pro-2025.html"
+  ],
+  "siux-diablo-pro-se-2026-tino-libaak": [
+   "https://padelmarket.com/products/siux-diablo-pro-se-2026-tino-libaak-pala"
   ],
   "siux-diablo-pro-se-north-2026": [
    "https://siuxpadel.com/products/siux-diablo-pro-se-north"
@@ -3057,6 +3269,7 @@
    "https://www.streetpadel.com/products/siux-electra-st3-lite-109476-p"
   ],
   "siux-electra-pro-2026-shadow-red": [
+   "https://padelmarket.com/products/siux-electra-pro-shadow-red-2026-pala",
    "https://padelproshop.com/products/pala-siux-electra-pro-shadow-red-2026",
    "https://pdhsports.com/products/siux-electra-pro-shadow-red-padel-racket-2026",
    "https://www.padelnuestro.com/siux-electra-pro-shadow-red-2026",
@@ -3162,6 +3375,9 @@
    "https://www.streetpadel.com/en/products/siux-fenix-pro-5-black-115239-p",
    "https://www.streetpadel.com/products/siux-fenix-pro-5-black-115239-p"
   ],
+  "siux-fenix-pro-glow-purple-2026-leo-ausburger": [
+   "https://padelmarket.com/products/siux-fenix-pro-glow-purple-2026-leo-ausburger-pala"
+  ],
   "siux-fenix-pro-mad-se": [
    "https://siuxpadel.com/products/siux-fenix-pro-mad-se",
    "https://www.padelnuestro.com/siux-fenix-pro-mad-se-163901-p",
@@ -3193,6 +3409,7 @@
    "https://www.padel-point.de/products/siux-invicta-padelschlaeger-p0000007730301"
   ],
   "siux-obsidian-elite-2027": [
+   "https://padelmarket.com/products/siux-obsidian-elite-2027-pala",
    "https://padelproshop.com/products/siux-padel-racket-obsidian-elite-2027",
    "https://siuxpadel.com/products/obsidian-elite-2027",
    "https://www.siuxpadel.com/products/obsidian-elite-2027",
@@ -3200,12 +3417,14 @@
    "https://www.zonadepadel.nl/siux/16398-siux-obsidian-elite-2027.html"
   ],
   "siux-obsidian-pro-2027-black": [
+   "https://padelmarket.com/products/siux-obsidian-pro-2027-black-pala",
    "https://padelproshop.com/products/siux-padel-racket-obsidian-pro-black-2027",
    "https://siuxpadel.com/products/obsidian-pro-2027-black",
    "https://www.siuxpadel.com/products/obsidian-pro-2027-black",
    "https://www.zonadepadel.es/siux/16372-siux-obsidian-pro-black-2027.html"
   ],
   "siux-obsidian-pro-2027-silver": [
+   "https://padelmarket.com/products/siux-obsidian-pro-2027-silver-pala",
    "https://padelproshop.com/products/siux-padel-racket-obsidian-pro-silver-2027",
    "https://siuxpadel.com/products/obsidian-pro-2027-silver",
    "https://www.siuxpadel.com/products/obsidian-pro-2027-silver",
@@ -3390,6 +3609,7 @@
    "https://www.streetpadel.com/products/starvie-astrum-121642-p"
   ],
   "star-vie-black-titan-2027": [
+   "https://padelmarket.com/products/starvie-black-titan-2027-pala",
    "https://www.padel-point.de/products/starvie-black-titan-padelschlaeger-p0000000921001",
    "https://www.padelnuestro.com/pala-starvie-black-titan-pstbt31000",
    "https://www.streetpadel.com/products/starvie-black-titan-121643-p",
@@ -3433,6 +3653,7 @@
    "https://www.streetpadel.com/products/starvie-triton-balance-121649-p"
   ],
   "starvie-arkos": [
+   "https://padelmarket.com/products/starvie-arkos-2026-pala",
    "https://padelproshop.com/products/starvie-padel-racket-arkos-2026",
    "https://starvie.com/products/arkos",
    "https://www.padel-point.de/products/starvie-arkos-padelschlaeger-p0000000920401",
@@ -3449,6 +3670,7 @@
    "https://www.starvie.com/products/pala-astrum-black"
   ],
   "starvie-black-titan": [
+   "https://padelmarket.com/products/starvie-black-titan-2026-pala",
    "https://padelproshop.com/products/starvie-padel-racket-black-titan-2026",
    "https://www.padel-point.de/products/starvie-black-titan-padelschlaeger-p0000000921001",
    "https://www.starvie.com/products/black-titan",
@@ -3466,6 +3688,7 @@
    "https://www.starvie.com/products/drax"
   ],
   "starvie-eternal-2027": [
+   "https://padelmarket.com/products/starvie-eternal-2027-pala",
    "https://padelproshop.com/products/starvie-padel-racket-eternal-2027",
    "https://starvie.com/products/pala-eternal-sanyo-gutierrez",
    "https://www.padel-point.de/products/starvie-eternal-padelschlaeger-p0000012670201",
@@ -3477,6 +3700,7 @@
    "https://www.zonadepadel.nl/star-vie/16210-star-vie-eternal-by-sanyo-gutierrez-2027.html"
   ],
   "starvie-kyra": [
+   "https://padelmarket.com/products/starvie-kyra-2027-pala",
    "https://padelproshop.com/products/starvie-padel-racket-kyra-2027",
    "https://starvie.com/en/products/padel-racket-kyra",
    "https://starvie.com/products/pala-kyra",
@@ -3489,6 +3713,7 @@
    "https://www.starvie.com/products/pala-metheora"
   ],
   "starvie-nyra": [
+   "https://padelmarket.com/products/starvie-nyra-2026-pala",
    "https://padelproshop.com/products/starvie-padel-racket-nyra-2026",
    "https://starvie.com/products/nyra",
    "https://www.padel-point.de/products/starvie-nyra-padelschlaeger-p0000000920601",
@@ -3497,6 +3722,7 @@
    "https://www.streetpadel.com/products/starvie-nyra-121646-p"
   ],
   "starvie-phantom-2027": [
+   "https://padelmarket.com/products/starvie-phantom-2027-pala",
    "https://padelproshop.com/products/starvie-padel-racket-phantom-2027",
    "https://starvie.com/products/pala-phantom",
    "https://www.padel-point.de/products/starvie-phantom-padelschlaeger-p0000012670601",
@@ -3512,6 +3738,7 @@
    "https://starvie.com/en/products/padel-racket-raptor-plus-red"
   ],
   "starvie-shade-2027": [
+   "https://padelmarket.com/products/starvie-shade-2027-pala",
    "https://padelproshop.com/products/starvie-padel-racket-shade-2027",
    "https://starvie.com/products/pala-shade",
    "https://www.padel-point.de/products/starvie-shade-padelschlaeger-p0000012670401",
@@ -3529,6 +3756,7 @@
    "https://starvie.com/en/products/triton-power"
   ],
   "starvie-triton-t-one-2027": [
+   "https://padelmarket.com/products/starvie-triton-t-one-2027-pala",
    "https://padelproshop.com/products/starvie-padel-racket-triton-t-one-2027-tamara-icardo",
    "https://starvie.com/products/pala-triton-t-one-by-tamara-icardo",
    "https://www.padel-point.de/products/starvie-triton-t-one-padelschlaeger-p0000012671101",
@@ -3872,6 +4100,7 @@
    "https://www.wilson.com/products/accent-lt-padel-racket-wr14630"
   ],
   "wilson-bela-ls-v3": [
+   "https://padelmarket.com/products/wilson-bela-ls-v3-2025-fernando-belasteguin-pala",
    "https://padelproshop.com/products/wilson-padel-racket-bela-ls-v3",
    "https://padelusa.com/products/wilson-bela-ls-v3-padel-racket",
    "https://pdhsports.com/products/wilson-bela-ls-v3-padel-racket",
@@ -3890,6 +4119,7 @@
    "https://www.padelnuestro.com/wilson-bela-pro-padel-v2-5-111818-p"
   ],
   "wilson-bela-pro-v3-2025": [
+   "https://padelmarket.com/products/wilson-bela-pro-v3-2025-fernando-belasteguin-pala",
    "https://padelproshop.com/products/wilson-padel-racket-bela-pro-v3",
    "https://padelusa.com/products/wilson-bela-pro-v3-padel-racket",
    "https://pdhsports.com/products/wilson-bela-pro-v3-padel-racket",
@@ -3902,6 +4132,7 @@
    "https://www.zonadepadel.nl/wilson-padel/13466-wilson-bela-pro-v3-2025.html"
   ],
   "wilson-bela-v3-2025": [
+   "https://padelmarket.com/products/wilson-bela-v3-2025-fernando-belasteguin-pala",
    "https://padelproshop.com/products/wilson-padel-racket-bela-v3",
    "https://padelusa.com/products/wilson-bela-v3-padel-racket",
    "https://pdhsports.com/products/wilson-bela-v3-padel-racket",
@@ -4001,6 +4232,7 @@
    "https://www.zonadepadel.nl/wilson-padel/15479-wilson-defy-v1-se-2026.html"
   ],
   "wilson-endure-ls-v1": [
+   "https://padelmarket.com/products/wilson-endure-ls-v1-2026-momo-gonzalez-pala",
    "https://padelproshop.com/products/wilson-padel-racket-endure-ls-v1-2026",
    "https://pdhsports.com/products/wilson-endure-ls-v1-padel-racket",
    "https://www.padel-point.de/products/wilson-endure-ls-v1-padelschlaeger-00707604273000",
@@ -4010,7 +4242,11 @@
    "https://www.zonadepadel.es/wilson-padel/14685-wilson-endure-ls-v1-2026.html",
    "https://www.zonadepadel.nl/wilson-padel/14685-wilson-endure-ls-v1-2026.html"
   ],
+  "wilson-endure-pro-v1-2026-momo-gonzalez": [
+   "https://padelmarket.com/products/wilson-endure-pro-v1-2026-momo-gonzalez-pala"
+  ],
   "wilson-endure-v1-2026": [
+   "https://padelmarket.com/products/wilson-endure-v1-2026-momo-gonzalez-pala",
    "https://padelproshop.com/products/wilson-padel-racket-endure-v1-2026",
    "https://pdhsports.com/products/wilson-endure-v1-padel-racket",
    "https://www.padel-point.de/products/wilson-endure-v1-padelschlaeger-00707604272000",
@@ -4021,6 +4257,7 @@
    "https://www.zonadepadel.nl/wilson-padel/14684-wilson-endure-v1-2026.html"
   ],
   "wilson-optix-v2-lite-2026": [
+   "https://padelmarket.com/products/wilson-optix-v2-lite-lilac-2026-pala",
    "https://padelproshop.com/products/wilson-padel-racket-optix-v2-lite-lilac-2026",
    "https://pdhsports.com/products/wilson-optix-v2-lite-padel-racket-lilac",
    "https://www.padel-point.de/products/wilson-optix-v2-lite-padelschlaeger-00707604267000",
@@ -4031,11 +4268,13 @@
    "https://www.zonadepadel.nl/wilson-padel/14871-wilson-optix-v2-lite-wit-2026.html"
   ],
   "wilson-optix-v2-power-blue-2026": [
+   "https://padelmarket.com/products/wilson-optix-v2-power-blue-2026-pala",
    "https://padelproshop.com/products/wilson-padel-racket-optix-v2-power-blue-2026",
    "https://pdhsports.com/products/wilson-optix-v2-power-padel-racket-blue",
    "https://www.padelnuestro.com/pala-wilson-optix-v2-power-wr190821u-blue"
   ],
   "wilson-optix-v2-power-red-2026": [
+   "https://padelmarket.com/products/wilson-optix-v2-power-red-2026-pala",
    "https://padelproshop.com/products/wilson-padel-racket-optix-v2-power-red-2026",
    "https://pdhsports.com/products/wilson-optix-v2-power-padel-racket-red"
   ],
@@ -4065,18 +4304,14 @@
   "adidas-drive-light-3-4-2025",
   "adidas-metalbone-carbon-ctrl-2024",
   "adidas-metalbone-pro-edt-2024-ale-galan",
-  "adidas-metalbone-pro-edt-2026-ale-galan",
   "adidas-rx-light-2025",
   "adidas-rx-lime-2025",
-  "adidas-rx-series-light-2024",
   "adidas-rx-series-lime-2024",
-  "adidas-rx-series-red-2024",
   "akkeron-black-fenix-edition-2025",
   "akkeron-black-oro-edition-2025",
   "akkeron-diablo-2025",
   "akkeron-excelsior-2025",
   "akkeron-pegasus-2025",
-  "adidas-metalbone-2026-ale-galan",
   "adidas-adipower-multiweight-ctrl-3-4-2025-alex-ruiz",
   "alkemia-ignis-2024",
   "alkemia-ignis-2025",
@@ -4121,20 +4356,14 @@
   "bullpadel-elite-woman-2024",
   "bullpadel-elite-woman-2025-gemma-triay",
   "bullpadel-elite-woman-2026-gemma-triay",
-  "bullpadel-flow-legend-2026-alejandra-salazar",
   "bullpadel-flow-legend-2027-alejandra-salazar",
   "bullpadel-flow-light-2024",
   "bullpadel-flow-light-2025",
   "bullpadel-flow-woman-2024",
   "bullpadel-flow-woman-2025-ale-salazar",
   "bullpadel-hack-02-prf-2024",
-  "bullpadel-hack-03-comfort-2024",
   "bullpadel-hack-03-hybrid-2024",
-  "bullpadel-hack-04-2026-paquito-navarro",
   "bullpadel-hack-04-tf-2026",
-  "bullpadel-hack-05-2027-paquito-navarro",
-  "bullpadel-icon-2026-juan-martin-diaz",
-  "bullpadel-icon-2027-juan-martin-diaz",
   "bullpadel-impulse-woman-2026",
   "bullpadel-indiga-ctr-2025",
   "bullpadel-indiga-power-2024",
@@ -4142,40 +4371,18 @@
   "bullpadel-indiga-woman-2025",
   "bullpadel-ionic-control-2024",
   "bullpadel-ionic-light-2024",
-  "bullpadel-ionic-light-2025",
   "bullpadel-ionic-power-2024",
   "bullpadel-k2-power-2024",
-  "bullpadel-k2-power-2025",
-  "bullpadel-neuron-02-2026-fede-chingotto",
-  "bullpadel-neuron-02-2027-fede-chingotto",
-  "bullpadel-neuron-2024",
-  "bullpadel-neuron-2025-fede-chingotto",
-  "bullpadel-nitro-control-2027",
-  "bullpadel-nitro-power-2027",
-  "bullpadel-nitro-woman-2027",
-  "bullpadel-pearl-2027-bea-gonzalez",
   "bullpadel-pearl-bea-gonzalez-2026",
   "bullpadel-vertex-02-carbon-2024",
-  "bullpadel-vertex-04-2025-juan-tello",
   "bullpadel-vertex-04-hybrid-2025",
-  "bullpadel-vertex-04-mx-2024",
-  "bullpadel-vertex-04-woman-2024",
   "bullpadel-vertex-04-woman-2025-delfi-brea",
-  "bullpadel-vertex-05-2026-juan-tello",
-  "bullpadel-vertex-05-2027-juan-tello",
   "bullpadel-vertex-05-comfort-2026",
-  "bullpadel-vertex-05-geo-2026-pablo-cardona",
-  "bullpadel-vertex-05-geo-2027-pablo-cardona",
   "bullpadel-vertex-05-w-mx-2026",
   "bullpadel-vertex-05-woman-2026-delfi-brea",
   "bullpadel-vertex-05-woman-2027-delfi-brea",
   "bullpadel-vertex-hybrid-04-2024",
-  "bullpadel-wonder-2026-claudia-fernandez",
-  "bullpadel-wonder-2027-claudia-fernandez",
-  "bullpadel-xplo-2025-di-nenno",
   "bullpadel-xplo-comfort-2025",
-  "bullpadel-xplo-02-2027-martin-di-nenno",
-  "bullpadel-xplo-2026-martin-di-nenno",
   "drop-shot-axion-attack-1-0-2025-jon-sanz",
   "drop-shot-axion-attack-1-5-jon-sanz-2025",
   "drop-shot-axion-attack-2-0-2026-jon-sanz",
@@ -4246,7 +4453,6 @@
   "kombat-arenal-2-5-by-manu-martin-2026",
   "kombat-black-mkiii-2024",
   "kombat-etna-2-5-by-manu-martin-2026",
-  "kombat-etna-2025",
   "kombat-fuji-2-5-by-manu-martin-2026",
   "kombat-galeras-2-5-by-manu-martin-2026",
   "kombat-hunter-mkiii-2024",
@@ -4308,22 +4514,17 @@
   "nox-d13-12k-2025",
   "nox-equation-advanced-2024",
   "nox-equation-light-woman-2025",
-  "nox-equation-soft-advanced-2026",
-  "nox-future-attack-12k-alum-2025",
   "nox-la10-future-2024",
   "nox-la10-quantum-12k-2025-leo-augsburger",
   "nox-ml10-luxury-bahia-12k-2024",
   "nox-ml10-luxury-shotgun-18k-2024",
   "nox-ml10-pro-cup-luxury-2024",
   "nox-ml10-quantum-3k-2025-miguel-lamperti",
-  "nox-nerbo-12k-2026",
   "nox-nextgen-pro-attack-3k-2025",
-  "nox-nextgen-pro-hybrid-3k-2025",
   "nox-tl10-future-2024",
   "nox-tl10-quantum-12k-2025-tino-libaak",
   "nox-vk10-future-2024",
   "nox-vk10-quantum-3k-2025-aranzazu-osoro",
-  "nox-x-auro-2026",
   "osaka-custom-pro-control-2024",
   "osaka-deshi-control-2025",
   "osaka-pro-power-2026-raul-marcos",
@@ -4391,14 +4592,12 @@
   "set-platinum-wolf-control-2025-sanyo-gutierrez",
   "set-platinum-wolf-power-2025-sanyo-gutierrez",
   "set-white-wolf-2025",
-  "siux-diablo-pro-se-2026-tino-libaak",
   "siux-electra-elite-4-2025",
   "siux-electra-go-2025",
   "siux-electra-pro-fire-red-2026-franco-stupackzuk",
   "siux-electra-pro-shadow-red-2026-franco-stupackzuk",
   "siux-electra-st4-rl-2026-franco-stupaczuk",
   "siux-fenix-pro-black-2026-leo-ausburger",
-  "siux-fenix-pro-glow-purple-2026-leo-ausburger",
   "siux-pegasus-revolution-2-2024",
   "siux-valkiria-elite-2025",
   "siux-valkiria-go-2025",
@@ -4496,7 +4695,6 @@
   "vibora-yarara-xtreme-fiber-2024",
   "wilson-bela-elite-v2-5-2024",
   "wilson-bela-lt-v2-5-2024",
-  "wilson-endure-pro-v1-2026-momo-gonzalez",
   "xcalion-unum-h1-2026-patty-llaguno",
   "akkeron-andromeda-a22-rc",
   "akkeron-armageddon-edition-a22-rc",

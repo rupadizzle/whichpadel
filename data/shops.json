@@ -1,6 +1,6 @@
 {
  "note": "delivers = verified delivery regions; unknown = not verified (we still show the price, flagged); no = known not to deliver (we show Check price only). Region codes match src/lib/price.js REGIONS.",
- "updated": "2026-10-28",
+ "updated": "2026-12-10",
  "shops": {
   "padelnuestro.com": {
    "name": "Padel Nuestro",
@@ -720,6 +720,30 @@
     "ROW"
    ],
    "source": "https://esprit-padel-shop.com/pages/livraison-et-frais-de-port (France, EU zone including BE NL DE IT PT ES, and rest-of-world including the United States; checked 2026-10-28)"
+  },
+  "padelmarket.com": {
+   "name": "Padel Market",
+   "delivers": [
+    "ES",
+    "PT",
+    "FR",
+    "IT",
+    "DE",
+    "NL",
+    "BE",
+    "IE",
+    "SE",
+    "GB",
+    "US"
+   ],
+   "unknown": [
+    "EU",
+    "ROW"
+   ],
+   "source": "https://padelmarket.com/es-eu/policies/shipping-policy (Spain with published peninsula, Balearic and Canary rates; Portugal; Belgium, Germany, France, Ireland, Italy and the Netherlands on the central rate; Sweden on the longer EU rate; the United Kingdom and the United States are named; Cyprus is not on the EU tables and other destinations say availability depends on the country, so Other EU and Rest of world stay unknown; checked 2026-12-10)",
+   "affiliate": "PLACEHOLDER",
+   "go": true,
+   "affRegions": ["ES", "PT", "FR", "IT", "DE", "NL", "BE", "IE", "SE"]
   }
  }
 }

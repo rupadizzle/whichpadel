@@ -115,6 +115,7 @@ const JOBS = [
   { host: 'royalpadel.com', starts: ['https://royalpadel.com/product-sitemap.xml'], accept: loc => /product-sitemap/.test(loc) },
   { host: 'padel-point.de', starts: ['https://www.padel-point.de/sitemap.xml'], accept: shopifyProduct },
   { host: 'padelproshop.com', starts: ['https://padelproshop.com/sitemap_1.xml'], accept: loc => /\/en-eu-products-sitemap/.test(loc) },
+  { host: 'padelmarket.com', starts: ['https://padelmarket.com/sitemap.xml'], accept: shopifyProduct },
   { host: 'pdhsports.com', starts: ['https://pdhsports.com/sitemap.xml'], accept: shopifyProduct },
   { host: 'wilson.com', starts: ['https://www.wilson.com/sitemap.xml'], accept: shopifyProduct, padelOnly: true },
 ];

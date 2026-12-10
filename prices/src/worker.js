@@ -12,9 +12,21 @@ const CACHE_TTL=86400;   // edge-cache prebuilt JSON for 24h
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 const SHOP_HEADERS={'esprit-padel-shop.com':{cookie:'cart_currency=EUR; localization=FR'}};
-const SHOP_JSON={'esprit-padel-shop.com':'EUR'};
+const SHOP_JSON={'esprit-padel-shop.com':'EUR','padelmarket.com':'EUR'};
+const SHOP_JSON_LOCALE={'padelmarket.com':'/es-eu'};
 
-async function shopJson(res,cur){
+export function shopJsonUrl(shop, url){
+  const base=String(url).split(/[?#]/)[0];
+  const loc=SHOP_JSON_LOCALE[shop];
+  if(!loc) return base+'.json';
+  let u;
+  try{ u=new URL(base); }catch{ return base+'.json'; }
+  const stripped=u.pathname.replace(/^\/(?:[a-z]{2}(?:-[a-z]+)*)(?=\/products\/)/,'');
+  if(stripped.startsWith('/products/')) u.pathname=loc+stripped;
+  return u.toString()+'.json';
+}
+
+export async function shopJson(res,cur){
   try{
     const v=(await res.json()).product.variants.filter(x=>+x.price>0);
     if(!v.length) return {error:'json:noprice'};
@@ -63,7 +75,7 @@ async function checkOffer(env,o,rtxt){
     return {id:o.id,err};
   };
   if(!robotsAllows(rtxt,u.pathname+u.search)) return fail(0,'robots');
-  const fu=SHOP_JSON[o.shop]?o.url.split(/[?#]/)[0]+'.json':o.url;
+  const fu=SHOP_JSON[o.shop]?shopJsonUrl(o.shop,o.url):o.url;
   let res;
   try{
     res=await fetch(fu,{
