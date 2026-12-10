@@ -1,17 +1,21 @@
 ---
 import Crumbs from '../components/Crumbs.astro';
 import fs from 'node:fs'; import path from 'node:path';
-import Base from '../layouts/Base.astro'; import Byline from '../components/Byline.astro'; import { brandList, rackets, slugify } from '../lib/data.js'; import { shoes, shoeOnlyBrands } from '../lib/shoes.js'; import { balls } from '../lib/balls.js'; import { D, url, SITE } from '../i18n/index.js';
+import Base from '../layouts/Base.astro'; import Byline from '../components/Byline.astro'; import { brandList, rackets, slugify, allRackets } from '../lib/data.js'; import { shoes, shoeOnlyBrands } from '../lib/shoes.js'; import { balls } from '../lib/balls.js'; import { D, url, SITE } from '../i18n/index.js'; import { isIndexed } from '../lib/indexing.js';
 const { lang } = Astro.props; const d=D(lang), u=d.ui, C=d.copy.brands;
 const tally=list=>{const m={}; for(const x of list){const k=slugify(x.brand); m[k]=(m[k]||0)+1;} return m;};
 const shoeN=tally(shoes), ballN=tally(balls);
 const all=[...brandList, ...shoeOnlyBrands.map(b=>({name:b.name,slug:b.slug,count:0}))];
 const sorted=all.sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
+const indexedOf=b=>allRackets.filter(r=>slugify(r.brand)===b.slug&&isIndexed(url('racket',lang,r.slug)));
+const hrefOf=new Map(sorted.map(b=>{const brandUrl=url('brand',lang,b.slug); const rs=indexedOf(b); return [b.slug,!isIndexed(brandUrl)&&rs.length===1?url('racket',lang,rs[0].slug):brandUrl];}));
+const extraRackets=sorted.flatMap(b=>{const rs=indexedOf(b); return !isIndexed(url('brand',lang,b.slug))&&rs.length>1?rs:[];});
 const markDir=path.join(process.cwd(),'public/brand-marks');
 const mark=slug=>{for (const ext of ['svg','png']) if (fs.existsSync(path.join(markDir,`${slug}.${ext}`))) return `/brand-marks/${slug}.${ext}`; return '';};
-const jsonld={'@context':'https://schema.org','@type':'ItemList','name':C.h1,'numberOfItems':all.length,'itemListElement':sorted.map((b,i)=>({'@type':'ListItem','position':i+1,'url':SITE+url('brand',lang,b.slug),'name':b.name}))};
+const jsonld={'@context':'https://schema.org','@type':'ItemList','name':C.h1,'numberOfItems':all.length,'itemListElement':sorted.map((b,i)=>({'@type':'ListItem','position':i+1,'url':SITE+hrefOf.get(b.slug),'name':b.name}))};
 ---
 <Base lang={d.locale} title={C.title(all.length,rackets.length)+d.copy.titleSuffix} description={C.desc(all.length,rackets.length)} jsonld={jsonld}>
 <section class="phero" slot="hero"><div class="wrap"><Crumbs label={u.breadcrumb} items={[{href:url('home',lang),label:u.home},{label:u.brands}]}/><h1>{C.h1}</h1><Byline lang={lang} headline={C.h1} pageUrl={SITE+url('brands',lang)}/><div class="seo"><p>{C.lead(all.length,rackets.length)}</p></div></div></section>
-<div class="bgrid">{sorted.map(b=>{const m=mark(b.slug); return <a class="bcard" href={url('brand',lang,b.slug)}><span class:list={['bmark',m&&'on']} style={m?`--mark:url(${m})`:undefined} aria-hidden="true"></span><span><b>{b.name}</b><span class="bmeta muted small">{b.count>0&&<span>{C.count(b.count)}</span>}<span>{C.shoes(shoeN[b.slug]||0)}</span><span>{C.balls(ballN[b.slug]||0)}</span></span></span></a>;})}</div>
+<div class="bgrid">{sorted.map(b=>{const m=mark(b.slug); return <a class="bcard" href={hrefOf.get(b.slug)}><span class:list={['bmark',m&&'on']} style={m?`--mark:url(${m})`:undefined} aria-hidden="true"></span><span><b>{b.name}</b><span class="bmeta muted small">{b.count>0&&<span>{C.count(b.count)}</span>}<span>{C.shoes(shoeN[b.slug]||0)}</span><span>{C.balls(ballN[b.slug]||0)}</span></span></span></a>;})}</div>
+{extraRackets.length>0&&<p class="brandlinks">{extraRackets.map(r=><a href={url('racket',lang,r.slug)}>{r.model}</a>)}</p>}
 </Base>

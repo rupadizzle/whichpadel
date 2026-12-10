@@ -1,4 +1,4 @@
-// Racket <title> core ("Nox AT10 Genius 18K Alum Tapia 2026"), kept within the 65-character title budget.
+// Racket <title> core ("Nox AT10 Genius 18K Alum Tapia 2026"), kept within the 60-character title budget.
 // Shortening drops words, so two variants can end up with the same title (e.g. the Buenos Aires and London
 // editions of one racket). titleCore() builds every racket's title once per budget, finds those collisions and,
 // for colliding rackets only, keeps the words that tell them apart. Every other title is unchanged.
@@ -84,7 +84,7 @@ function distinctCore(r, rivals, overhead, max) {
 }
 
 const cache = new Map();
-export function titleCore(r, overhead, max = 65) {
+export function titleCore(r, overhead, max = 60) {
   const key = overhead + '|' + max;
   if (!cache.has(key)) {
     const title = new Map(allRackets.map(x => [x.slug, plainCore(x, overhead, max)]));

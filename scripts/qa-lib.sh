@@ -21,11 +21,11 @@ smoke(){
  step "smoke QA (parallel, 360+390+1280)"; export QA_FAST=1 QA_WIDTHS=360,390,1280 QA_PAGES=$(node scripts/smoke-pages.mjs)
  par "curtext|CURTEXT PASS|node qa/curtextqa.mjs" "mix|^0 issues|node qa/mixqa.mjs" "px|PXQA PASS|node qa/pxqa.mjs" "seo|0 issues|NODE_OPTIONS=--max-old-space-size=6144 node qa/seoqa.mjs" \
      "qa|QA PASS|node qa/qa.mjs" "layout|LAYOUT VIOLATIONS 0|node qa/layoutqa.mjs" "parity|, 0 mismatches|node qa/parity.mjs http://127.0.0.1:${QA_PORT:-4987}" \
-     "pad|PASS|node qa/padqa.mjs" "geo|GEOQA PASS|node qa/geoqa.mjs" "cmp|CMPQA PASS|node qa/cmpqa.mjs" "picker|PICKERQA PASS|node qa/pickerqa.mjs" "cur|curqa: pass|node qa/curqa.mjs http://127.0.0.1:${QA_PORT:-4987}"
+     "pad|PASS|node qa/padqa.mjs" "geo|GEOQA PASS|node qa/geoqa.mjs" "cmp|CMPQA PASS|node qa/cmpqa.mjs" "picker|PICKERQA PASS|node qa/pickerqa.mjs" "index|INDEXQA PASS|node qa/indexqa.mjs" "cur|curqa: pass|node qa/curqa.mjs http://127.0.0.1:${QA_PORT:-4987}"
  unset QA_FAST QA_WIDTHS QA_PAGES; }
 full(){
  step "full QA (all pages/sizes)"
- par "curtext|CURTEXT PASS|node qa/curtextqa.mjs" "mix|^0 issues|node qa/mixqa.mjs" "px|PXQA PASS|node qa/pxqa.mjs" "cmp|CMPQA PASS|node qa/cmpqa.mjs" "geo|GEOQA PASS|node qa/geoqa.mjs" "pad|PAD .*PASS|node qa/padqa.mjs"
+ par "curtext|CURTEXT PASS|node qa/curtextqa.mjs" "mix|^0 issues|node qa/mixqa.mjs" "px|PXQA PASS|node qa/pxqa.mjs" "cmp|CMPQA PASS|node qa/cmpqa.mjs" "geo|GEOQA PASS|node qa/geoqa.mjs" "pad|PAD .*PASS|node qa/padqa.mjs" "index|INDEXQA PASS|node qa/indexqa.mjs"
  par "qa|QA PASS|node qa/qa.mjs" "layout|LAYOUT VIOLATIONS 0|node qa/layoutqa.mjs"; }
 live(){ # post-deploy check against a deployed URL
  step "check $1"; sleep 3
