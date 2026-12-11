@@ -15,8 +15,13 @@ const PRODUCT = {
   'padelmarket.com': /^\/(?:(?:en(?:-(?:eu|gb|worldwide))?|es-(?:eu|gb|latam|worldwide)|de-eu|fr-eu|it-eu|pt-eu|sv-eu)\/)?products\//,
 };
 const MAX_URL = 2000;
-const HDR = { 'cache-control': 'no-store' };
+const HDR = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' };
 const CLICK_TTL = 7776000;
+const BOT = /bot|crawl|spider|slurp|mediapartners|preview|fetch|headless|lighthouse|python|curl|wget|httpclient|okhttp|go-http|java\/|axios|node-fetch|scrapy|facebookexternalhit|embedly|quora link|whatsapp|telegram|discord|slack|monitor|pingdom|uptime/i;
+
+export function isBot(ua) {
+  return !ua || BOT.test(ua);
+}
 
 export function hostOf(u) {
   return u.hostname.replace(/^www\./, '').toLowerCase();
@@ -99,13 +104,14 @@ export async function onRequestGet(ctx) {
   const shop = q.get('shop') || '';
   const region = (q.get('region') || '').toUpperCase();
   const url = q.get('url') || '';
+  const bot = isBot(request.headers.get('user-agent'));
   let template = null;
-  if (env && env.AFFILIATE) {
+  if (!bot && env && env.AFFILIATE) {
     try { template = await env.AFFILIATE.get(shop + ':' + region); } catch {}
   }
   const r = resolve({ shop, region, url, template });
   if (r.status === 400) return new Response('Bad request', { status: 400, headers: HDR });
-  if (env && env.AFFILIATE) {
+  if (!bot && env && env.AFFILIATE) {
     const pending = countClick(env.AFFILIATE, shop, region);
     if (typeof ctx.waitUntil === 'function') ctx.waitUntil(pending);
   }
