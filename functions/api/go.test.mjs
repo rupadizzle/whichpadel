@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolve, productUrl, tracked, utm, countClick, onRequestGet, onRequest } from './go.js';
+import { resolve, productUrl, tracked, utm, countClick, isBot, onRequestGet, onRequest } from './go.js';
+
+const CHROME = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+const SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 
 const IT = 'https://pin.padelproshop.com/t/t?a=1952832735&as=2129249905&t=2&tk=1&url={url}';
 const FR = 'https://pin.padelproshop.com/t/t?a=2048842705&as=2129250299&t=2&tk=1&url={url}';
@@ -26,8 +29,12 @@ function mem(initial) {
   };
 }
 async function go(qs, env, extra) {
-  const res = await onRequestGet({ request: new Request('https://whichpadel.com/api/go?' + qs), env: env || {}, ...(extra || {}) });
-  return { status: res.status, location: res.headers.get('location'), cache: res.headers.get('cache-control') };
+  const ctx = { ...(extra || {}) };
+  const ua = Object.prototype.hasOwnProperty.call(ctx, 'ua') ? ctx.ua : CHROME;
+  delete ctx.ua;
+  const headers = ua == null ? {} : { 'user-agent': ua };
+  const res = await onRequestGet({ request: new Request('https://whichpadel.com/api/go?' + qs, { headers }), env: env || {}, ...ctx });
+  return { status: res.status, location: res.headers.get('location'), cache: res.headers.get('cache-control'), robots: res.headers.get('x-robots-tag') };
 }
 
 test('IT/FR/ES templates 302 to pin.padelproshop.com with locale product URL', () => {
@@ -290,4 +297,79 @@ test('a non-awin template host is rejected for Padel Market', () => {
   assert.equal(r.status, 302);
   assert.equal(r.location, utm(PM));
   assert.equal(new URL(r.location).hostname, 'padelmarket.com');
+});
+
+test('isBot flags crawlers and script clients, not mobile browsers', () => {
+  assert.equal(isBot('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'), true);
+  assert.equal(isBot('Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)'), true);
+  assert.equal(isBot('Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.0; +https://openai.com/gptbot'), true);
+  assert.equal(isBot('Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)'), true);
+  assert.equal(isBot(''), true);
+  assert.equal(isBot(null), true);
+  assert.equal(isBot(undefined), true);
+  assert.equal(isBot('curl/8.7.1'), true);
+  assert.equal(isBot(CHROME), false);
+  assert.equal(isBot(SAFARI), false);
+});
+
+test('bots get the plain utm URL and do not count a click; browsers are tracked', async () => {
+  const day = new Date().toISOString().slice(0, 10);
+  const key = 'clicks:' + day + ':padelproshop.com:IT';
+  const store = mem({ 'padelproshop.com:IT': IT });
+  const qs = 'shop=padelproshop.com&region=it&url=' + encodeURIComponent(raw);
+  const pending = [];
+  const waitUntil = p => pending.push(p);
+  const bot = await go(qs, { AFFILIATE: store.AFFILIATE }, { ua: 'Mozilla/5.0 (compatible; Googlebot/2.1)', waitUntil });
+  assert.equal(bot.status, 302);
+  assert.equal(bot.location, utm(itUrl));
+  assert.equal(bot.robots, 'noindex, nofollow');
+  assert.equal(new URL(bot.location).hostname, 'padelproshop.com');
+  assert.equal(pending.length, 0);
+  assert.equal(store.puts.length, 0);
+  assert.equal(store.data[key], undefined);
+
+  const curl = await go(qs, { AFFILIATE: store.AFFILIATE }, { ua: 'curl/8.7.1', waitUntil });
+  assert.equal(curl.status, 302);
+  assert.equal(curl.location, utm(itUrl));
+  assert.equal(curl.robots, 'noindex, nofollow');
+  assert.equal(store.puts.length, 0);
+
+  const empty = await go(qs, { AFFILIATE: store.AFFILIATE }, { ua: '', waitUntil });
+  assert.equal(empty.status, 302);
+  assert.equal(empty.location, utm(itUrl));
+  assert.equal(store.puts.length, 0);
+
+  const missing = await go(qs, { AFFILIATE: store.AFFILIATE }, { ua: null, waitUntil });
+  assert.equal(missing.status, 302);
+  assert.equal(missing.location, utm(itUrl));
+  assert.equal(store.puts.length, 0);
+
+  const browser = await go(qs, { AFFILIATE: store.AFFILIATE }, { ua: SAFARI, waitUntil });
+  assert.equal(browser.status, 302);
+  assert.equal(browser.robots, 'noindex, nofollow');
+  assert.equal(new URL(browser.location).hostname, 'pin.padelproshop.com');
+  assert.equal(new URL(browser.location).searchParams.get('url'), itUrl);
+  assert.equal(pending.length, 1);
+  await Promise.all(pending);
+  assert.equal(store.data[key], '1');
+
+  const chrome = await go(qs, { AFFILIATE: store.AFFILIATE }, { ua: CHROME, waitUntil });
+  assert.equal(chrome.status, 302);
+  assert.equal(new URL(chrome.location).hostname, 'pin.padelproshop.com');
+  assert.equal(chrome.robots, 'noindex, nofollow');
+  await Promise.all(pending);
+  assert.equal(store.data[key], '2');
+
+  const bad = await go('shop=evil.com&region=IT&url=' + encodeURIComponent(raw), { AFFILIATE: store.AFFILIATE }, { ua: 'curl/8.7.1', waitUntil });
+  assert.equal(bad.status, 400);
+  assert.equal(bad.robots, 'noindex, nofollow');
+  assert.equal(bad.location, null);
+  await Promise.all(pending);
+  assert.equal(store.data[key], '2');
+  assert.equal(store.puts.length, 2);
+
+  const denied = onRequest();
+  assert.equal(denied.status, 405);
+  assert.equal(denied.headers.get('x-robots-tag'), 'noindex, nofollow');
+  assert.equal(store.puts.length, 2);
 });
