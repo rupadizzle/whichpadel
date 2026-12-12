@@ -28,5 +28,6 @@ assert.equal(
 assert.equal(shopHref(go, 'PLACEHOLDER', { go: false, shop: 'padelproshop.com', region: 'IT' }), `${go}?${tag}`);
 assert.deepEqual(shopSn('padelproshop.com', { name: 'Padel Pro Shop', affiliate: 'PLACEHOLDER', go: true, affRegions: ['IT', 'FR', 'ES'] }), ['Padel Pro Shop', '', true, ['IT', 'FR', 'ES']]);
 assert.deepEqual(shopSn('mantissport.com', { name: 'Mantis', affiliate: 'https://www.awin1.com/cread.php?awinmid=130947&awinaffid=3131639&ued={url}' }), ['Mantis', 'https://www.awin1.com/cread.php?awinmid=130947&awinaffid=3131639&ued={url}', false, []]);
+assert.deepEqual(shopSn('decathlon.co.uk', { name: 'Decathlon UK', affiliate: 'https://www.awin1.com/cread.php?awinmid=26895&awinaffid=3131639&ued={url}' }), ['Decathlon UK', 'https://www.awin1.com/cread.php?awinmid=26895&awinaffid=3131639&ued={url}', false, []]);
 assert.deepEqual(shopOpts({ go: true }, 'padelproshop.com', 'ES'), { go: true, shop: 'padelproshop.com', region: 'ES' });
 assert.deepEqual(shopOpts({ affiliate: 'PLACEHOLDER' }, 'other.com', 'GB'), { go: false, shop: 'other.com', region: 'GB' });
