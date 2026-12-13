@@ -20,6 +20,8 @@ import { bud } from '../lib/money.js';
 import { SHOE } from '../i18n/shoes.js';
 import { BAG } from '../i18n/bags.js';
 import { US_PAGES, US_KEYS, US_CHECKED } from '../lib/us.js'; import { SEO_PAGES } from '../lib/seo-titles.js'; import { isIndexed } from '../lib/indexing.js';
+import { bestCardBuy, affMeta } from '../lib/best-buy.js';
+import { FX, SYM } from '../lib/price.js';
 const { kind, k, b, y, p } = Astro.props;
 const lang = kind === 'us' ? 'en' : Astro.props.lang;
 const d = D(lang), u = d.ui;
@@ -127,7 +129,30 @@ const page = (() => {
 <div class="best-split">
 <div class="best-main">
 <div class="rulebox"><b>{u.howBuilt}</b> {page.rule} {u.topShown(page.top.length)}</div>
-<div class="hub cat rk-rows rk-best"><ul class="hub-grid" id="best">{page.top.map((r, i) => <RkCard r={r} rank={i + 1} lang={lang} eager={i === 0} keys={page.KS} why={whyText(r.why, lang)}/>)}</ul></div>
+<div class="hub cat rk-rows rk-best"><ul class="hub-grid" id="best">{page.top.map((r, i) => <RkCard r={r} rank={i + 1} lang={lang} eager={i === 0} keys={page.KS} why={whyText(r.why, lang)} buy={bestCardBuy(r, d.region, lang, u.px.cmp.buy, u.checkPrice)}/>)}</ul></div>
+<script is:inline define:vars={{ SH: affMeta(), BUY: u.px.cmp.buy, CHECK: u.checkPrice, RATES: FX.rates, SYM, LG: lang }}>
+(function(){
+  const money=(n,c)=>{const v=Math.round(n); if(c==='SEK') return v+' kr'; return LG!=='en'?v+' '+(SYM[c]||''):(SYM[c]||'')+v;};
+  const val=(o,cur)=>o.c===cur?o.p:o.p/RATES[o.c]*RATES[cur];
+  const aff=(d,reg)=>{const s=SH[d]; if(!s) return false; if(s.a) return true; return (s.ar||[]).includes(reg);};
+  const shown=(o,reg)=>{const s=SH[o.d]; if(!s) return false; if((s.n||[]).includes(reg)) return false; if(reg==='US'&&(!(s.y||[]).includes('US')||!(o.p>0)||o.c!=='USD')) return false; return true;};
+  const href=(o,reg)=>{const s=SH[o.d]||{}; if(s.go){const q=new URLSearchParams(); q.set('shop',o.d); q.set('region',reg||''); q.set('url',o.u); return '/api/go?'+q.toString();} if(s.a) return s.a.replace('{url}',encodeURIComponent(o.u)); return o.u;};
+  const lab=(o)=>{const nm=(SH[o.d]||{}).nm||o.d; return o.p>0?BUY.replace('{s}',nm)+' · '+money(o.p,o.c):CHECK+' · '+nm;};
+  function paint(){
+    const reg=window.WP&&WP.region, cur=window.WP&&WP.currency; if(!reg) return;
+    document.querySelectorAll('#best a.rk-buy').forEach(a=>{
+      let os; try{os=JSON.parse(a.getAttribute('data-b')||'[]');}catch(e){return;}
+      const ok=os.filter(o=>o&&o.u&&aff(o.d,reg)&&shown(o,reg));
+      const priced=ok.filter(o=>o.p>0);
+      const pool=(priced.length?priced:ok).slice().sort((x,y)=>(x.p>0?val(x,cur):Infinity)-(y.p>0?val(y,cur):Infinity)||x.i-y.i);
+      const o=pool[0];
+      if(!o){a.hidden=true; return;}
+      a.hidden=false; a.href=href(o,reg); a.textContent=lab(o);
+    });
+  }
+  document.addEventListener('wp:region', paint);
+})();
+</script>
 {page.method && <section class="panel" id="methodology"><h2>{u.methodology}</h2><p>{page.B.valueFormula}</p><p class="muted small">{page.B.valueNote}</p></section>}
 </div>
 <aside class="best-side">

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { shopHref, affTemplate, goHref, shopSn, shopOpts } from './shop-href.js';
+import { shopHref, affTemplate, goHref, shopSn, shopOpts, pickAffOffer, buyLabel } from './shop-href.js';
 
 const raw = 'https://shop.example/rackets/foo';
 const tag = 'utm_source=whichpadel&utm_medium=referral';
@@ -31,3 +31,31 @@ assert.deepEqual(shopSn('mantissport.com', { name: 'Mantis', affiliate: 'https:/
 assert.deepEqual(shopSn('decathlon.co.uk', { name: 'Decathlon UK', affiliate: 'https://www.awin1.com/cread.php?awinmid=26895&awinaffid=3131639&ued={url}' }), ['Decathlon UK', 'https://www.awin1.com/cread.php?awinmid=26895&awinaffid=3131639&ued={url}', false, []]);
 assert.deepEqual(shopOpts({ go: true }, 'padelproshop.com', 'ES'), { go: true, shop: 'padelproshop.com', region: 'ES' });
 assert.deepEqual(shopOpts({ affiliate: 'PLACEHOLDER' }, 'other.com', 'GB'), { go: false, shop: 'other.com', region: 'GB' });
+
+const conv = (n, from, to) => from === to ? n : n * 0.5;
+const shops = {
+  'padelproshop.com': { name: 'Padel Pro Shop', affiliate: 'PLACEHOLDER', go: true, affRegions: ['FR', 'ES'], delivers: ['FR', 'ES', 'GB'] },
+  'padelmarket.com': { name: 'Padel Market', affiliate: 'PLACEHOLDER', go: true, affRegions: ['FR', 'ES'], delivers: ['FR', 'ES'] },
+  'decathlon.co.uk': { name: 'Decathlon UK', affiliate: 'https://clk.example/?u={url}', delivers: ['GB'], no: ['FR', 'ES'] },
+  'mantissport.com': { name: 'Mantis', affiliate: 'https://clk.example/m?u={url}', delivers: ['GB'] },
+  'other.com': { name: 'Other', affiliate: 'PLACEHOLDER', delivers: ['FR', 'GB'] },
+};
+const offers = [
+  { d: 'other.com', u: 'https://other.com/a', p: 10, c: 'EUR', i: 0 },
+  { d: 'padelmarket.com', u: 'https://padelmarket.com/a', i: 1 },
+  { d: 'padelproshop.com', u: 'https://padelproshop.com/a', p: 80, c: 'EUR', i: 2 },
+  { d: 'padelproshop.com', u: 'https://padelproshop.com/b', p: 70, c: 'EUR', i: 3 },
+  { d: 'decathlon.co.uk', u: 'https://decathlon.co.uk/a', p: 40, c: 'GBP', i: 4 },
+  { d: 'mantissport.com', u: 'https://mantissport.com/a', p: 100, c: 'GBP', i: 5 },
+];
+assert.equal(pickAffOffer(offers, shops, 'FR', 'EUR', conv).u, 'https://mantissport.com/a');
+assert.equal(pickAffOffer(offers.filter(o => o.d !== 'mantissport.com'), shops, 'FR', 'EUR', conv).u, 'https://padelproshop.com/b');
+assert.equal(pickAffOffer(offers, shops, 'GB', 'GBP', conv).u, 'https://decathlon.co.uk/a');
+assert.equal(pickAffOffer([{ d: 'padelmarket.com', u: 'https://padelmarket.com/a', i: 0 }, { d: 'padelproshop.com', u: 'https://padelproshop.com/a', i: 1 }], shops, 'ES', 'EUR', conv).u, 'https://padelmarket.com/a');
+assert.equal(pickAffOffer(offers, shops, 'GB', 'GBP', conv).d, 'decathlon.co.uk');
+assert.equal(pickAffOffer([{ d: 'mantissport.com', u: 'https://mantissport.com/a', p: 50, c: 'GBP', i: 1 }, { d: 'decathlon.co.uk', u: 'https://decathlon.co.uk/a', p: 50, c: 'GBP', i: 0 }], shops, 'GB', 'GBP', conv).u, 'https://decathlon.co.uk/a');
+assert.equal(pickAffOffer(offers, shops, 'FR', 'EUR', conv).d !== 'decathlon.co.uk', true);
+assert.equal(buyLabel('Buy at {s}', 'Check price', 'Mantis', 40, 'GBP', 'en', (n, c) => c + n), 'Buy at Mantis · GBP40');
+assert.equal(buyLabel('Acheter chez {s}', 'Voir le prix', 'Padel Market', 0, '', 'fr', () => ''), 'Voir le prix · Padel Market');
+const pps = 'https://padelproshop.com/products/foo';
+assert.equal(shopHref(pps, 'PLACEHOLDER', shopOpts(shops['padelproshop.com'], 'padelproshop.com', 'FR')), goHref('padelproshop.com', 'FR', pps));

@@ -371,7 +371,15 @@ main.wrap:has(>.brand-switch),main.wrap:has(>section.brand-cat){padding-top:var(
 .rk-rows.cat .hub-grid .rk.rk-card .rk-ft{grid-column:2 / -1;grid-row:3;padding:0}
 .rk-rows.cat .hub-grid .rk.rk-card .rk-bars{grid-column:2 / -1;grid-row:4;width:auto;margin:0}
 .rk-rows.cat .hub-grid .rk.rk-card .rk-why{grid-column:1 / -1;margin:0}
+.rk-ico{display:flex;align-items:center;gap:var(--s2)}
 .rk-rows.cat .hub-grid .rk.rk-card .rk-acts,.rk-rows.cat .hub-grid .rk.rk-card>.rk-x{position:relative;top:auto;right:auto;grid-column:3;grid-row:1;height:auto;margin:0;padding:0}
+.rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy)>.rk-acts{display:contents}
+.rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy)>.rk-acts>.rk-ico{grid-column:3;grid-row:1;align-self:center;justify-self:end;z-index:2}
+.rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy) .rk-why{grid-row:5}
+.rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy):not(:has(.rk-bars)) .rk-why{grid-row:4}
+.rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy) .rk-buy{grid-column:1 / -1;grid-row:6;justify-self:stretch;min-width:0;white-space:normal;text-align:center}
+.rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy):not(:has(.rk-bars)) .rk-buy{grid-row:5}
+.rk-best .rk-buy[hidden]{display:none}
 .rk-rows.cat .hub-grid .rk.rk-card>.rk-x{width:18px}
 .rk-rows.cat .hub-grid .rk.rk-card:has(.rk-x) .rk-acts{margin-right:var(--s5)}
 @container rk (max-width: 640px){
@@ -391,6 +399,11 @@ main.wrap:has(>.brand-switch),main.wrap:has(>section.brand-cat){padding-top:var(
  .rk-best.rk-rows.cat .hub-grid .rk.rk-card .rk-ft{grid-column:1 / -1;grid-row:4}
  .rk-best.rk-rows.cat .hub-grid .rk.rk-card .rk-bars{grid-column:1 / -1;grid-row:5;width:100%}
  .rk-best.rk-rows.cat .hub-grid .rk.rk-card .rk-why{grid-column:1 / -1;grid-row:-2 / -1}
+ .rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy)>.rk-acts>.rk-ico{grid-column:2;grid-row:2;align-self:center;justify-self:end}
+ .rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy) .rk-why{grid-row:6}
+ .rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy):not(:has(.rk-bars)) .rk-why{grid-row:5}
+ .rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy) .rk-buy{grid-row:7}
+ .rk-best.rk-rows.cat .hub-grid .rk.rk-card:has(.rk-buy):not(:has(.rk-bars)) .rk-buy{grid-row:6}
 }
 /* Catalog grids (rackets, shoes, balls, bags, brands, deals, saved) use the row under the phone breakpoint. Strips and the shells tiles stay tiles. Best lists keep their own stack. */
 @media (width < 900px){

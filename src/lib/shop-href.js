@@ -25,3 +25,31 @@ export function shopHref(url, affiliate, opts) {
   } catch { return url; }
 }
 export const shopOpts = (s, d, region) => ({ go: !!(s && s.go), shop: d, region });
+const shopAff = (s, region) => !!(s && (affTemplate(s.affiliate) || (Array.isArray(s.affRegions) && s.affRegions.includes(region))));
+const shopShown = (s, o, region) => {
+  if (!s) return false;
+  if ((s.no || []).includes(region)) return false;
+  if (region === 'US' && (!(s.delivers || []).includes('US') || !(o.p > 0) || o.c !== 'USD')) return false;
+  return true;
+};
+export function pickAffOffer(offers, shops, region, cur, conv) {
+  const ok = [];
+  (offers || []).forEach((o, n) => {
+    if (!o || !o.u || !o.d) return;
+    const s = shops[o.d];
+    if (!shopAff(s, region) || !shopShown(s, o, region)) return;
+    ok.push({ ...o, i: o.i ?? n });
+  });
+  const priced = ok.filter(o => o.p > 0);
+  const pool = priced.length ? priced : ok;
+  pool.sort((a, b) => {
+    const av = a.p > 0 ? (a.c === cur ? a.p : conv(a.p, a.c, cur)) : Infinity;
+    const bv = b.p > 0 ? (b.c === cur ? b.p : conv(b.p, b.c, cur)) : Infinity;
+    return av - bv || a.i - b.i;
+  });
+  return pool[0] || null;
+}
+export function buyLabel(buyTpl, check, name, price, cur, lang, fmt) {
+  if (price > 0) return buyTpl.replace('{s}', name) + ' · ' + fmt(price, cur, lang);
+  return check + ' · ' + name;
+}
