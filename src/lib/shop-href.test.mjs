@@ -55,7 +55,8 @@ assert.equal(pickAffOffer([{ d: 'padelmarket.com', u: 'https://padelmarket.com/a
 assert.equal(pickAffOffer(offers, shops, 'GB', 'GBP', conv).d, 'decathlon.co.uk');
 assert.equal(pickAffOffer([{ d: 'mantissport.com', u: 'https://mantissport.com/a', p: 50, c: 'GBP', i: 1 }, { d: 'decathlon.co.uk', u: 'https://decathlon.co.uk/a', p: 50, c: 'GBP', i: 0 }], shops, 'GB', 'GBP', conv).u, 'https://decathlon.co.uk/a');
 assert.equal(pickAffOffer(offers, shops, 'FR', 'EUR', conv).d !== 'decathlon.co.uk', true);
-assert.equal(buyLabel('Buy at {s}', 'Check price', 'Mantis', 40, 'GBP', 'en', (n, c) => c + n), 'Buy at Mantis · GBP40');
-assert.equal(buyLabel('Acheter chez {s}', 'Voir le prix', 'Padel Market', 0, '', 'fr', () => ''), 'Voir le prix · Padel Market');
+assert.equal(buyLabel('Buy at {s}', 'Check price', 'Mantis', 40, 'GBP', 'GBP'), 'Buy at Mantis · ⟦m|40|GBP|GBP⟧');
+assert.equal(buyLabel('Acheter chez {s}', 'Voir le prix', 'Padel Market', 0, '', 'EUR'), 'Voir le prix · Padel Market');
+assert.equal(buyLabel('Buy at {s}', 'Check price', 'Mantis', 100, 'GBP', 'EUR'), 'Buy at Mantis · ⟦m|100|GBP|EUR⟧');
 const pps = 'https://padelproshop.com/products/foo';
 assert.equal(shopHref(pps, 'PLACEHOLDER', shopOpts(shops['padelproshop.com'], 'padelproshop.com', 'FR')), goHref('padelproshop.com', 'FR', pps));

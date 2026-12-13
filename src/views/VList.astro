@@ -137,7 +137,15 @@ const page = (() => {
   const aff=(d,reg)=>{const s=SH[d]; if(!s) return false; if(s.a) return true; return (s.ar||[]).includes(reg);};
   const shown=(o,reg)=>{const s=SH[o.d]; if(!s) return false; if((s.n||[]).includes(reg)) return false; if(reg==='US'&&(!(s.y||[]).includes('US')||!(o.p>0)||o.c!=='USD')) return false; return true;};
   const href=(o,reg)=>{const s=SH[o.d]||{}; if(s.go){const q=new URLSearchParams(); q.set('shop',o.d); q.set('region',reg||''); q.set('url',o.u); return '/api/go?'+q.toString();} if(s.a) return s.a.replace('{url}',encodeURIComponent(o.u)); return o.u;};
-  const lab=(o)=>{const nm=(SH[o.d]||{}).nm||o.d; return o.p>0?BUY.replace('{s}',nm)+' · '+money(o.p,o.c):CHECK+' · '+nm;};
+  const lab=(a,o,cur)=>{
+    const nm=(SH[o.d]||{}).nm||o.d;
+    if(!(o.p>0)){a.textContent=CHECK+' · '+nm; return;}
+    const src=o.c||cur;
+    const s=document.createElement('span');
+    s.className='mz'; s.dataset.k='m'; s.dataset.m=String(Math.round(o.p*100)/100); s.dataset.mc=src;
+    s.textContent=money(src===cur?o.p:o.p/RATES[src]*RATES[cur],cur);
+    a.replaceChildren(document.createTextNode(BUY.replace('{s}',nm)+' · '),s);
+  };
   function paint(){
     const reg=window.WP&&WP.region, cur=window.WP&&WP.currency; if(!reg) return;
     document.querySelectorAll('#best a.rk-buy').forEach(a=>{
@@ -147,7 +155,7 @@ const page = (() => {
       const pool=(priced.length?priced:ok).slice().sort((x,y)=>(x.p>0?val(x,cur):Infinity)-(y.p>0?val(y,cur):Infinity)||x.i-y.i);
       const o=pool[0];
       if(!o){a.hidden=true; return;}
-      a.hidden=false; a.href=href(o,reg); a.textContent=lab(o);
+      a.hidden=false; a.href=href(o,reg); lab(a,o,cur);
     });
   }
   document.addEventListener('wp:region', paint);

@@ -1,5 +1,6 @@
 // Outbound shop link. A real https affiliate template wraps the product URL untouched.
 // Every other shop URL gets utm_source=whichpadel and utm_medium=referral.
+import { tk } from './money.js';
 export const affTemplate = a => typeof a === 'string' && a.startsWith('https://') && a.includes('{url}') ? a : '';
 export function goHref(shop, region, url) {
   const q = new URLSearchParams();
@@ -49,7 +50,7 @@ export function pickAffOffer(offers, shops, region, cur, conv) {
   });
   return pool[0] || null;
 }
-export function buyLabel(buyTpl, check, name, price, cur, lang, fmt) {
-  if (price > 0) return buyTpl.replace('{s}', name) + ' · ' + fmt(price, cur, lang);
+export function buyLabel(buyTpl, check, name, price, cur, disp) {
+  if (price > 0) return buyTpl.replace('{s}', name) + ' · ' + tk(price, cur, disp || cur);
   return check + ' · ' + name;
 }
