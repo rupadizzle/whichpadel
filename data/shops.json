@@ -743,7 +743,7 @@
    "source": "https://padelmarket.com/es-eu/policies/shipping-policy (Spain with published peninsula, Balearic and Canary rates; Portugal; Belgium, Germany, France, Ireland, Italy and the Netherlands on the central rate; Sweden on the longer EU rate; the United Kingdom and the United States are named; Cyprus is not on the EU tables and other destinations say availability depends on the country, so Other EU and Rest of world stay unknown; checked 2026-12-10)",
    "affiliate": "PLACEHOLDER",
    "go": true,
-   "affRegions": ["ES", "PT", "FR", "IT", "DE", "NL", "BE", "IE", "SE"]
+   "affRegions": ["ES", "PT", "FR", "IT", "DE", "NL", "BE", "IE", "SE", "GB", "US"]
   }
  }
 }
