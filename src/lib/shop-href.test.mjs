@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { shopHref, affTemplate, goHref, shopSn, shopOpts, pickAffOffer, buyLabel } from './shop-href.js';
+import { shopHref, affTemplate, goHref, shopSn, shopOpts, pickAffOffer, pickBuyOffer, buyLabel } from './shop-href.js';
 
 const raw = 'https://shop.example/rackets/foo';
 const tag = 'utm_source=whichpadel&utm_medium=referral';
@@ -60,3 +60,39 @@ assert.equal(buyLabel('Acheter chez {s}', 'Voir le prix', 'Padel Market', 0, '',
 assert.equal(buyLabel('Buy at {s}', 'Check price', 'Mantis', 100, 'GBP', 'EUR'), 'Buy at Mantis · ⟦m|100|GBP|EUR⟧');
 const pps = 'https://padelproshop.com/products/foo';
 assert.equal(shopHref(pps, 'PLACEHOLDER', shopOpts(shops['padelproshop.com'], 'padelproshop.com', 'FR')), goHref('padelproshop.com', 'FR', pps));
+
+const marketShops = {
+  'padelproshop.com': { name: 'Padel Pro Shop', affiliate: 'PLACEHOLDER', go: true, affRegions: ['DE', 'ES', 'FR', 'IT', 'PT'], delivers: ['DE', 'ES', 'FR', 'IT', 'PT', 'GB', 'US', 'EU', 'ROW'] },
+  'padelmarket.com': { name: 'Padel Market', affiliate: 'PLACEHOLDER', go: true, affRegions: ['ES', 'PT', 'FR', 'IT', 'DE', 'NL', 'BE', 'IE', 'SE', 'GB', 'US', 'ROW', 'EU'], delivers: ['ES', 'PT', 'FR', 'IT', 'DE', 'NL', 'BE', 'IE', 'SE', 'GB', 'US'] },
+};
+const pmUrl = 'https://padelmarket.com/products/a';
+const ppsUrl = 'https://padelproshop.com/products/a';
+const matched = [
+  { d: 'padelproshop.com', u: ppsUrl, p: 70, c: 'EUR', i: 0 },
+  { d: 'padelmarket.com', u: pmUrl, p: 90, c: 'EUR', i: 1 },
+];
+const curOf = region => region === 'US' ? 'USD' : region === 'GB' ? 'GBP' : 'EUR';
+for (const region of ['GB', 'US', 'ROW', 'EU']) {
+  const o = pickBuyOffer(matched, marketShops, region, curOf(region), conv);
+  assert.equal(o.d, 'padelmarket.com');
+  assert.equal(shopHref(o.u, 'PLACEHOLDER', shopOpts(marketShops[o.d], o.d, region)), goHref('padelmarket.com', region, pmUrl));
+}
+for (const region of ['ES', 'PT']) {
+  const o = pickBuyOffer(matched, marketShops, region, 'EUR', conv);
+  assert.equal(o.d, 'padelproshop.com');
+  assert.equal(o.u, ppsUrl);
+  assert.equal(shopHref(o.u, 'PLACEHOLDER', shopOpts(marketShops[o.d], o.d, region)), goHref('padelproshop.com', region, ppsUrl));
+}
+const ppsOnly = matched.filter(o => o.d === 'padelproshop.com');
+const fallback = pickBuyOffer(ppsOnly, marketShops, 'GB', 'GBP', conv);
+assert.equal(fallback.d, 'padelproshop.com');
+assert.equal(fallback.u, ppsUrl);
+assert.equal(shopHref(fallback.u, 'PLACEHOLDER', shopOpts(marketShops[fallback.d], fallback.d, 'GB')), goHref('padelproshop.com', 'GB', ppsUrl));
+const bare = [
+  { d: 'padelproshop.com', u: ppsUrl, p: 70, c: 'EUR', i: 0 },
+  { d: 'padelmarket.com', u: pmUrl, i: 1 },
+];
+assert.equal(pickBuyOffer(bare, marketShops, 'US', 'USD', conv).d, 'padelmarket.com');
+assert.equal(pickBuyOffer(bare, marketShops, 'GB', 'GBP', conv).u, pmUrl);
+assert.equal(pickBuyOffer(matched, marketShops, 'ES', 'EUR', conv, matched[0]).d, 'padelproshop.com');
+assert.equal(pickBuyOffer(matched, marketShops, 'PT', 'EUR', conv, matched[0]).u, ppsUrl);

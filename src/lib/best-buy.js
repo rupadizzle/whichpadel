@@ -1,7 +1,7 @@
 import LIVE from '../../data/live-prices.json';
 import SOURCES from '../../data/source-urls.json';
 import { offersOf, SHOPS, shopHref, shopOpts, affTemplate, conv, REGIONS } from './price.js';
-import { pickAffOffer, buyLabel } from './shop-href.js';
+import { pickBuyOffer, buyLabel } from './shop-href.js';
 
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
@@ -47,7 +47,7 @@ const affCapable = d => {
 export function bestCardBuy(r, region, lang, buyTpl, check) {
   const offers = cardOffers(r);
   const cur = REGIONS[region]?.[2] || 'EUR';
-  const o = pickAffOffer(offers, SHOPS, region, cur, conv);
+  const o = pickBuyOffer(offers, SHOPS, region, cur, conv);
   if (!o) return null;
   const s = SHOPS[o.d] || {};
   const name = s.name && s.name !== o.d ? s.name : o.d;

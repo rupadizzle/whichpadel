@@ -153,7 +153,17 @@ const page = (() => {
       const ok=os.filter(o=>o&&o.u&&aff(o.d,reg)&&shown(o,reg));
       const priced=ok.filter(o=>o.p>0);
       const pool=(priced.length?priced:ok).slice().sort((x,y)=>(x.p>0?val(x,cur):Infinity)-(y.p>0?val(y,cur):Infinity)||x.i-y.i);
-      const o=pool[0];
+      const tracked=d=>((SH[d]||{}).ar||[]).includes(reg);
+      let o=pool[0];
+      if(!tracked('padelproshop.com')&&tracked('padelmarket.com')){
+        const pm=os.find(x=>x&&x.d==='padelmarket.com'&&x.u);
+        if(pm) o=pm;
+        else if(!o){
+          const pps=os.filter(x=>x&&x.d==='padelproshop.com'&&x.u&&shown(x,reg));
+          const pp=pps.filter(x=>x.p>0);
+          o=(pp.length?pp:pps).slice().sort((x,y)=>(x.p>0?val(x,cur):Infinity)-(y.p>0?val(y,cur):Infinity)||(x.i||0)-(y.i||0))[0];
+        }
+      }
       if(!o){a.hidden=true; return;}
       a.hidden=false; a.href=href(o,reg); lab(a,o,cur);
     });
