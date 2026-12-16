@@ -16,7 +16,8 @@ import { rackets, brandList, brandSlug, absImg, lists, playerSlug, slugify, CK_L
 import { extraLists, isWomens } from '../lib/seo-content.js';
 import { vsFor } from '../lib/vs.js';
 import { titleCore } from '../lib/racket-title.js';
-import { offersOf, SHOPS, domainOf, FX, shopHref, affTemplate, shopOpts, pick, DEFAULT_REGION, conv, REGIONS } from '../lib/price.js';
+import { offersOf, SHOPS, domainOf, FX, shopHref, affTemplate, shopOpts, pick, pickBuyOffer, DEFAULT_REGION, conv, REGIONS } from '../lib/price.js';
+import { cardOffers } from '../lib/best-buy.js';
 const nm = (b, m) => m.toLowerCase().startsWith(b.toLowerCase()) ? m : `${b} ${m}`;
 import shipData from '../../data/shipping.json';
 import LIVE from '../../data/live-prices.json';
@@ -84,7 +85,11 @@ const page = (() => {
     const cmpU = url('rackets', lang) + `?r=${r.slug}${similar[0] ? ',' + similar[0].slug : ''}`;
     const region = d.region || DEFAULT_REGION(lang);
     const offerPick = pick(rOff, region);
-    const racketBuy = buyOf(rOff, region, SN);
+    const buyOffers = cardOffers(rOff);
+    const cur = (REGIONS[region] || REGIONS.GB)[2];
+    const chosen = pickBuyOffer(buyOffers, SHOPS, region, cur, conv, offerPick.none ? null : offerPick.o);
+    const racketBuy = chosen ? { shop: shopNm(SN, chosen.d), href: offerHref(chosen, region), o: chosen } : { shop: '', href: null, o: null };
+    const pmUrl = (buyOffers.find(o => o.d === 'padelmarket.com' && o.u) || {}).u || '';
     const COMM = { en: 'We earn commission', es: 'Ganamos comisión', fr: 'Nous touchons une commission', pt: 'Ganhamos comissão', it: 'Guadagniamo una commissione', de: 'Wir erhalten Provision' };
     const liveShops = new Set((LIVE.r[r.slug] || []).map(o => o.d));
     const extraShops = [];
@@ -106,7 +111,7 @@ const page = (() => {
       jsonld: { '@context': 'https://schema.org', '@graph': [offerPick.none ? { '@type': 'WebPage', name: r.model, url: U, ...(r.image ? { primaryImageOfPage: absImg(r) } : {}), description: intro } : { '@type': 'Product', name: r.model, url: U, brand: { '@type': 'Brand', name: r.brand }, ...(r.image ? { image: absImg(r) } : {}), description: intro, category: t.racketFull, audience: audLD, ...offerLd }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: u.home, item: SITE + url('home', lang) }, { '@type': 'ListItem', position: 2, name: u.brands, item: SITE + url('brands', lang) }, { '@type': 'ListItem', position: 3, name: r.brand, item: SITE + bHref }, { '@type': 'ListItem', position: 4, name: r.model, item: U }] }] },
       crumbs: [{ href: url('home', lang), label: u.home }, { href: url('brands', lang), label: u.brands }, { href: bHref, label: r.brand }, { label: r.model.replace(r.brand + ' ', '') }],
       preload: G[0] ? { href: G[0].l, srcset: G[0].one ? undefined : `${G[0].s} 400w, ${G[0].l} 800w` } : null,
-      G, R2, alt, bHref, kchips, ins, lvl, inLists, avg, srows, more, vs, similar, sameBrand, cmpU, FC, BN, buy: racketBuy, oj, intro, C, t, x, SN, extraShops, YC: YC[lang],
+      G, R2, alt, bHref, kchips, ins, lvl, inLists, avg, srows, more, vs, similar, sameBrand, cmpU, FC, BN, buy: racketBuy, oj, intro, C, t, x, SN, extraShops, pmUrl, YC: YC[lang],
       recent: { cur: { s: r.slug, m: r.model, i: r.image || '' }, rk: url('racket', lang, 'X').replace(/X\/$/, ''), cmp: url('rackets', lang), cw: u.compareWith('§'), link: true },
       api: '/api/all-prices', slug: r.slug, name: r.model,
       localPx: pxJson(r.price != null && r.productUrl ? [{ d: domainOf(r.productUrl), p: r.price, c: r.currency || 'EUR', u: r.productUrl, s: 1 }] : [], r.priceChecked || null),
@@ -233,7 +238,7 @@ const view = (() => {
     return {
       brand: r.brand, brandHref: page.bHref, year: r.year, yearHref: r.year ? url('year', lang, r.year) : null, name: r.model, save: r.slug, saveKind: 'r',
       player: r.player ? { href: url('player', lang, playerSlug(r.player)), name: r.player } : null, chips: page.kchips, slides: page.G, alt: nm(r.brand, r.model), shape: r.shape,
-      price: r, tube: null, checked: r.priceChecked || null, buyHref: page.buy.href, buyLabel: u.px.cmp.buy.replace('{s}', page.buy.shop || page.BN), buyTpl: u.px.cmp.buy, offers: page.oj, extraShops: page.extraShops,
+      price: r, tube: null, checked: r.priceChecked || null, buyHref: page.buy.href, buyLabel: u.px.cmp.buy.replace('{s}', page.buy.shop || page.BN), buyTpl: u.px.cmp.buy, offers: page.oj, extraShops: page.extraShops, pmUrl: page.pmUrl,
       compareHref: page.cmpU, compareLabel: u.compareThis, sizeNote: null, noUS: null, localPx: page.localPx, dc: r.slug, dcApi: '/api/all-prices',
       overview: u.overview, intro: page.intro, suitsH: page.R2.suits, suits: page.ins.suits, prosH: page.R2.pros, pros: page.ins.pros, consH: page.R2.cons, cons: page.ins.cons, shoeLinks: null,
       rated: !!r.rated, avg: page.avg, ratings: r.rated ? r.ratings : null, specH: page.R2.specs, rows: page.srows, specPrice: r.price != null, usRow: null,
@@ -308,7 +313,7 @@ const view = (() => {
 <ul class="pxl" id="bxl" hidden></ul>
 <div class="pxhist" id="pxhist" hidden></div>
 <p class="pxnous" id="bxnous" hidden>{view.noUS}</p>
-{view.buyHref && <a class="btn aff btn-lg" id="buymain" href={view.buyHref} rel="sponsored nofollow" data-o={view.offers} data-buy={view.buyTpl}>{view.buyLabel} →</a>} <span class="disc">{u.ad}: {u.adNote} <a href={url('affiliate', lang)}>{u.disclosure}</a></span>
+{view.buyHref && <a class="btn aff btn-lg" id="buymain" href={view.buyHref} rel="sponsored nofollow" data-o={view.offers} data-pm={view.pmUrl || undefined} data-buy={view.buyTpl}>{view.buyLabel} →</a>} <span class="disc">{u.ad}: {u.adNote} <a href={url('affiliate', lang)}>{u.disclosure}</a></span>
 {kind !== 'racket' && view.compareHref && <a class="btn btn-sm btn-block" href={view.compareHref}>{view.compareLabel}</a>}
 {view.sizeNote && <p class="muted small m0 mt2" id="pxsize">{view.sizeNote}</p>}
 </aside>

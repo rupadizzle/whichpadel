@@ -50,6 +50,36 @@ export function pickAffOffer(offers, shops, region, cur, conv) {
   });
   return pool[0] || null;
 }
+const PPS = 'padelproshop.com';
+const PM = 'padelmarket.com';
+const regionTracked = (shops, host, region) => {
+  const s = shops && shops[host];
+  return !!(s && Array.isArray(s.affRegions) && s.affRegions.includes(region));
+};
+const cheapestOffer = (list, cur, conv) => {
+  const priced = list.filter(o => o.p > 0);
+  const pool = (priced.length ? priced : list).slice();
+  pool.sort((a, b) => {
+    const av = a.p > 0 ? (a.c === cur ? a.p : conv(a.p, a.c, cur)) : Infinity;
+    const bv = b.p > 0 ? (b.c === cur ? b.p : conv(b.p, b.c, cur)) : Infinity;
+    return av - bv || (a.i ?? 0) - (b.i ?? 0);
+  });
+  return pool[0] || null;
+};
+export function pickBuyOffer(offers, shops, region, cur, conv, chosen) {
+  const list = (offers || []).filter(o => o && o.u && o.d);
+  const base = chosen !== undefined ? chosen : pickAffOffer(list, shops, region, cur, conv);
+  if (!regionTracked(shops, PPS, region) && regionTracked(shops, PM, region)) {
+    const pm = list.find(o => o.d === PM);
+    if (pm) return pm;
+  }
+  if (base) return base;
+  if (!regionTracked(shops, PPS, region)) {
+    const pps = list.filter(o => o.d === PPS && shopShown(shops[PPS], o, region));
+    return cheapestOffer(pps, cur, conv);
+  }
+  return null;
+}
 export function buyLabel(buyTpl, check, name, price, cur, disp) {
   if (price > 0) return buyTpl.replace('{s}', name) + ' · ' + tk(price, cur, disp || cur);
   return check + ' · ' + name;

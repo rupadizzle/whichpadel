@@ -3,7 +3,7 @@ import { FX } from '../../lib/price.js';
 import { url } from '../../i18n/index.js';
 const { slug, name, u, SN, lang, api, sizeNote = '' } = Astro.props;
 ---
-<script is:inline define:vars={{PS:slug,PX:u.px,SN,RATES:FX.rates,LG:lang,RM:name,AD:u.ad,ADN:u.adNote,DISC:u.disclosure,DISCU:url('affiliate',lang),API:api,SZ:sizeNote}}>
+<script is:inline define:vars={{PS:slug,PX:u.px,SN,RATES:FX.rates,LG:lang,RM:name,AD:u.ad,ADN:u.adNote,DISC:u.disclosure,DISCU:url('affiliate',lang),API:api,SZ:sizeNote,CHECK:u.checkPrice}}>
 // live prices from the price engine (/api/prices). Compare list: one row per shop (e.o), filtered to the visitor's country, cheapest in-stock first.
 const okHost=location.hostname==='whichpadel.com'||location.hostname==='localhost'||location.hostname==='127.0.0.1'||/\.whichpadel\.pages\.dev$/.test(location.hostname)||/[?&]px=1/.test(location.search);
 const pxOn=on=>{document.body.classList.toggle('px-live',!!on); document.dispatchEvent(new CustomEvent('px-live'));};
@@ -19,11 +19,24 @@ if(okHost){ window.__pxLive=1; fetch(API,{signal:AbortSignal.timeout?AbortSignal
   const both=o=>o.c===cur?f(o.p):f(o.v)+'/'+fc(o.p,o.c); const fb=o=>both(o);
   const rows=os.map(o=>{const s=window.WP&&WP.shop?WP.shop(o.d,o.c):null; const st=s?s:'u'; return {...o,v:cv(o.p,o.c),st};}).filter(o=>o.st!=='n')
    .sort((a,b)=>((a.s===0)-(b.s===0))||a.v-b.v);
-  const yes=rows.filter(o=>o.st==='y'), shown=yes.length?yes:rows;
+  const yes=rows.filter(o=>o.st==='y'); let shown=yes.length?yes:rows;
   const ex=document.getElementById('pxextra');
+  const arOf=d=>(SN[d]||[])[3]||[];
+  if(!arOf('padelproshop.com').includes(reg)&&arOf('padelmarket.com').includes(reg)){
+    let lead=shown.find(o=>o.d==='padelmarket.com');
+    if(!lead){ const raw=os.find(o=>o.d==='padelmarket.com'); if(raw) lead={...raw,v:cv(raw.p,raw.c),st:(window.WP&&WP.shop&&WP.shop(raw.d,raw.c))||'u'}; }
+    if(!lead){
+      let u=(document.getElementById('buymain')||{}).dataset.pm||'';
+      const exA=ex&&ex.querySelector('[data-shop="padelmarket.com"] a[href]');
+      if(!u&&exA){ u=exA.getAttribute('href'); try{ const q=new URL(u,location.origin); if(q.searchParams.get('url')) u=q.searchParams.get('url'); }catch(e){} }
+      if(u) lead={d:'padelmarket.com',u,p:0,c:'',s:1,st:'u'};
+    }
+    if(lead) shown=[lead,...shown.filter(o=>o.d!=='padelmarket.com')];
+  }
   if(ex){ const have=new Set(shown.map(o=>o.d)); ex.querySelectorAll('[data-shop]').forEach(li=>{ const shop=li.dataset.shop; if(have.has(shop)){ li.remove(); return; } const a=li.querySelector('a[href*="/api/go"]'); if(a){ const u=new URL(a.getAttribute('href'),location.origin); u.searchParams.set('region',reg); a.setAttribute('href',u.pathname+'?'+u.searchParams.toString()); } const aff=li.querySelector('.pxaff'); if(aff) aff.hidden=!((SN[shop]||[])[3]||[]).includes(reg); }); if(!ex.querySelector('[data-shop]')) ex.hidden=true; }
-  const low=Math.min(...shown.map(o=>cv(o.min30||o.p,o.c)));
-  L.innerHTML=`<li>${PX.low30}: <b>${f(low)}</b></li>`; L.hidden=false; const sp=document.getElementById('pxstatic'); if(sp) sp.hidden=true;
+  const priced=shown.filter(o=>o.p>0&&o.c);
+  const low=priced.length?Math.min(...priced.map(o=>cv(o.min30||o.p,o.c))):0;
+  if(priced.length){ L.innerHTML=`<li>${PX.low30}: <b>${f(low)}</b></li>`; L.hidden=false; } else L.hidden=true; const sp=document.getElementById('pxstatic'); if(sp) sp.hidden=true;
   const P=document.getElementById('pxcmp'), M=document.getElementById('buymain');
   if(!shown.length){ if(window.WP&&WP.strict&&WP.strict()){L.hidden=true; P.innerHTML=`<p class="pxnous">${PX.noUS||'No US shop yet'}</p>`; P.hidden=false; if(M) M.hidden=true; pxFail(); return;} P.hidden=true;P.innerHTML='';if(M) M.hidden=false; pxFail(); return;}
   const age=t=>{const n=Math.max(0,Math.round((today-Date.parse(t))/864e5)); return n===0?C.today:n===1?C.ago1:C.ago.replace('{n}',n);};
@@ -32,16 +45,16 @@ if(okHost){ window.__pxLive=1; fetch(API,{signal:AbortSignal.timeout?AbortSignal
   const sn=o=>esc((SN[o.d]||[o.n||o.d])[0]);
   const ag=t=>{if(!t) return ''; const n=Math.max(0,Math.round((today-Date.parse(t))/864e5)); return Number.isFinite(n)?(n===0?C.tdy:C.agoS.replace('{n}',n)):'';};
   const ship=o=>{const q=window.wpShip&&wpShip(o.d,reg,o.p,o.c); if(!q) return ''; const lab=q.fee===0?C.shipFree:q.fee==null?C.shipExtra:C.shipPlus.replace('{p}',f(q.cur===cur?q.fee:cv(q.fee,q.cur))); return `<small class="pxcv pxship">${esc(lab)}</small>`;};
-  const row=(o,best)=>`<li class="pxr${best?' best':''}${o.s===0?' oos':''}${o.st!=='y'?' nc':''}"><span class="pxs"><b>${sn(o)}</b>${(SN[o.d]||[])[1]||((SN[o.d]||[])[3]||[]).includes(reg)?`<small class="pxaff">${COMM}</small>`:''}<small class="pxm"><i class="dot${o.s===0?' no':''}" aria-label="${o.s===0?PX.oos:C.inStock}"></i>${o.s===0?PX.oos+' · ':''}<span class="pxag">${o.st!=='y'?`<span class="pxnc" title="${C.nc}" aria-label="${C.nc}">${C.ncS}</span>`:ag(o.t)}</span></small></span><span class="pxp">${both(o)}${ship(o)}</span><a class="btn pxb${best?' pri':''}" href="${esc(href(o))}" rel="sponsored nofollow" target="_blank" aria-label="${C.buy.replace('{s}',sn(o))}">${C.buyS}</a></li>`;
+  const row=(o,best)=>`<li class="pxr${best?' best':''}${o.s===0?' oos':''}${o.st!=='y'?' nc':''}"><span class="pxs"><b>${sn(o)}</b>${(SN[o.d]||[])[1]||((SN[o.d]||[])[3]||[]).includes(reg)?`<small class="pxaff">${COMM}</small>`:''}<small class="pxm"><i class="dot${o.s===0?' no':''}" aria-label="${o.s===0?PX.oos:C.inStock}"></i>${o.s===0?PX.oos+' · ':''}<span class="pxag">${o.st!=='y'?`<span class="pxnc" title="${C.nc}" aria-label="${C.nc}">${C.ncS}</span>`:ag(o.t)}</span></small></span><span class="pxp">${o.p>0?both(o)+ship(o):esc(CHECK)}</span><a class="btn pxb${best?' pri':''}" href="${esc(href(o))}" rel="sponsored nofollow" target="_blank" aria-label="${C.buy.replace('{s}',sn(o))}">${C.buyS}</a></li>`;
   const all=shown, top=all.slice(0,4);
-  const b=all[0], bi=b.s!==0; const seek=os.length===1?`<li class="pxr pxseek"><span class="pxs"><b>${esc(C.seek)}</b></span></li>`:''; const ul=(L,o0,tail)=>`<ul class="pxl">${L.map((o,i)=>row(o,o0&&i===0&&bi)).join('')}${tail||''}</ul>`;
+  const b=all[0], bi=b.s!==0; const seek=shown.length===1?`<li class="pxr pxseek"><span class="pxs"><b>${esc(C.seek)}</b></span></li>`:''; const ul=(L,o0,tail)=>`<ul class="pxl">${L.map((o,i)=>row(o,o0&&i===0&&bi)).join('')}${tail||''}</ul>`;
   const cnt=all.length===1?(yes.length?C.del1:C.n1):(yes.length?C.delN:C.nN).replace('{n}',all.length);
   const note=document.getElementById('pxstatic'); const checked=note&&note.textContent.trim()?`<p class="pxchecked">${esc(note.textContent.trim())}</p>`:'';
   let h=`<p class="pxsub pxcnt">${cnt}</p>`+ul(top,true,seek);
   if(all.length>4) h+=`<div class="pxrest" hidden>${ul(all.slice(4),false)}</div><button type="button" class="pxall" id="pxall" aria-expanded="false">${C.allN.replace('{n}',all.length)}</button>`;
   h+=checked;
   P.innerHTML=h; P.hidden=false; M.hidden=true; pxOn(1); window.__pxStatic=0; const PB=document.getElementById('pxbig'); if(PB) PB.hidden=true; L.hidden=true;
-  const S=document.getElementById('stickybuy'); if(S){const SP=document.querySelector('#stickycta .sp'); const FR={en:'from',es:'desde',fr:'dès',de:'ab',it:'da',pt:'desde'}[LG]||'from'; if(SP) SP.innerHTML=`<b><small>${FR}</small> ${fb(b)}<svg class="spchev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>${sn(b)}</span>`;}
+  const S=document.getElementById('stickybuy'); if(S){const SP=document.querySelector('#stickycta .sp'); const FR={en:'from',es:'desde',fr:'dès',de:'ab',it:'da',pt:'desde'}[LG]||'from'; const head=b.p>0?`<small>${FR}</small> ${fb(b)}`:`<small>${esc(CHECK)}</small>`; if(SP) SP.innerHTML=`<b>${head}<svg class="spchev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>${sn(b)}</span>`;}
   // bottom sheet
   let D=document.getElementById('pxsheet'); if(!D){D=document.createElement('div'); D.id='pxsheet'; D.className='pxsheet'; D.hidden=true; document.body.appendChild(D);}
   const foot=`<div class="pxshist" id="pxshist" hidden></div><p class="disc">${esc(AD)}: ${esc(ADN)} <a href="${esc(DISCU)}">${esc(DISC)}</a></p>`+(SZ?`<p class="pxsize">${esc(SZ)}</p>`:'');
