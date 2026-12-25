@@ -2,11 +2,11 @@
 import Crumbs from '../components/Crumbs.astro';
 import Base from '../layouts/Base.astro'; import '../styles/hub.css'; import RkCardTemplate from '../components/RkCardTemplate.astro'; import { D, url } from '../i18n/index.js';
 import { shoes, shoeImg } from '../lib/shoes.js'; import { balls, ballImg } from '../lib/balls.js'; import { bags, bagImg } from '../lib/bags.js';
-import { pick, fmt, DEFAULT_REGION } from '../lib/price.js';
+import { pick, fmt, DEFAULT_REGION, offersOf } from '../lib/price.js';
 const { lang } = Astro.props; const d=D(lang), u=d.ui;
 const TX={empty:u.savedEmpty,remove:u.remove,details:u.details,save:u.save,saved:u.saved,compare:u.savedCompare,keepOk:u.keepOk,keepErr:u.keepErr,keepMail:u.keepMail,deleteAsk:u.deleteAsk};
 const money=x=>{const q=pick(x,DEFAULT_REGION(lang)); return q.none?'':fmt(q.v,q.cur,lang);};
-const MORE=[...shoes.map(s=>({t:'s',s:s.slug,b:s.brand,m:s.name,y:s.year||'',i:shoeImg(s)||'',p:money(s)})),...balls.map(b=>({t:'b',s:b.slug,b:b.brand,m:b.name,y:'',i:ballImg(b)||'',p:money(b)})),...bags.map(g=>({t:'g',s:g.slug,b:g.brand,m:g.name,y:g.year||'',i:bagImg(g)||'',p:money(g)}))];
+const MORE=[...shoes.map(s=>({t:'s',s:s.slug,b:s.brand,m:s.name,y:s.year||'',i:shoeImg(s)||'',p:money(s),o:offersOf(s),k:s.slug})),...balls.map(b=>({t:'b',s:b.slug,b:b.brand,m:b.name,y:'',i:ballImg(b)||'',p:money(b),o:offersOf(b),k:'ball-'+b.slug})),...bags.map(g=>({t:'g',s:g.slug,b:g.brand,m:g.name,y:g.year||'',i:bagImg(g)||'',p:money(g),o:offersOf(g),k:g.id||'bag-'+g.slug}))];
 const ballBase=url('ball',lang,'X').replace(/X\/$/,'');
 const bagBase=(url('bag',lang,'X')||url('bag','en','X')).replace(/X\/$/,'');
 import { ACCOUNTS } from '../lib/features.js';
@@ -49,9 +49,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const S=window.wpSaved; if(!S) return;
  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const $=id=>document.getElementById(id);
- let cat=[];
+ let cat=[], noCat=false;
  const key=x=>x.t+'\0'+x.s;
- const prune=list=>{const known=new Set(cat.map(key)); return list.filter(x=>known.has(key(x)));};
+ const prune=list=>{if(noCat) return list; const known=new Set(cat.map(key)); return list.filter(x=>known.has(key(x)));};
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  let acctQuiet=false;
  function showIn(email){ try{localStorage.wp_acct='1'}catch(e){} $('saved-keep').hidden=true; $('saved-acct').hidden=false; $('saved-email').textContent=email||''; $('saved-device').hidden=true; if(!acctQuiet) document.dispatchEvent(new CustomEvent('wp:acct',{detail:{on:true,email:email||''}})); }
@@ -59,7 +59,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
  document.addEventListener('wp:acct',e=>{acctQuiet=true; if(e.detail&&e.detail.on) showIn(e.detail.email); else showOut(); acctQuiet=false;});
  function render(){
   const by=Object.fromEntries(cat.map(r=>[key(r),r]));
-  const rows=S.read().map(x=>by[key(x)]).filter(Boolean);
+  // Racket list unavailable: show plain cards from the slug so nothing looks lost and it can still be opened or removed.
+  const rows=S.read().map(x=>by[key(x)]||(noCat&&x.t==='r'?{...x,m:x.s.replace(/-/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase())}:null)).filter(Boolean);
   $('saved-empty').hidden=rows.length>0; $('saved-go').hidden=rows.length>0;
   const href=r=>(r.t==='s'?SK:r.t==='b'?BK:r.t==='g'?GK:RK)+r.s+'/';
   const short=r=>{let s=r.m||''; const b=r.b?String(r.b).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'):''; if(b) s=s.replace(new RegExp('^'+b+'\\s+','i'),''); if(r.y) s=s.replace(new RegExp('\\s+'+r.y+'\\s*$'),''); return (s.trim()||r.m);};
@@ -72,15 +73,28 @@ document.addEventListener('DOMContentLoaded',async()=>{
    const name=li.querySelector('.rk-m'); name.id=id; name.textContent=short(r);
    const bell=li.querySelector('.rk-bell'); if(bell) bell.setAttribute('aria-label', bell.getAttribute('aria-label').replace(/:\s*$/, ': '+name.textContent));
    li.querySelector('.rk-c').remove();
-   const pv=li.querySelector('.rk-pv'); pv.textContent=r.p||''; pv.classList.toggle('rk-go',/\d/.test(r.p||''));
+   const pv=li.querySelector('.rk-pv'), q=window.WP&&r.o&&r.o.length?WP.best(r.o):null, txt=q?(q.none?'':q.txt):(r.p||'');
+   const pz=document.createElement('span'); pz.className='pz'+(q&&q.conv?' cv':''); if(window.WP) pz.dataset.ap=WP.approx; pz.textContent=txt; pv.replaceChildren(pz); pv.classList.toggle('rk-go',/\d/.test(txt));
    const heart=li.querySelector('.save-heart'); heart.dataset.save=r.s; heart.dataset.kind=r.t; heart.dataset.off=TX.save; heart.dataset.on=TX.saved; heart.setAttribute('aria-pressed','true'); heart.setAttribute('aria-label',TX.saved);
    return li;};
   $('saved-list').replaceChildren(...rows.map(fill));
   const rs=rows.filter(r=>r.t==='r'); const cmp=$('saved-cmp'); if(rs.length>=2){ cmp.href=CMP+'?r='+rs.slice(0,3).map(r=>r.s).join(','); $('saved-cmp-wrap').hidden=false; } else $('saved-cmp-wrap').hidden=true;
   S.paint();
  }
+ let ready=false;
+ // same live feeds as the catalogue pages; the built-in offers stay if a feed is down
+ function livePrices(){
+  const saved=new Set(S.read().map(key));
+  [['/api/all-prices',x=>x.t==='r',x=>x.s],['/api/shoe-prices',x=>x.t!=='r',x=>x.k]].forEach(([url,mine,id])=>{
+   const list=cat.filter(x=>mine(x)&&saved.has(key(x))); if(!list.length) return;
+   fetch(url).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.r) return; list.forEach(x=>{const e=j.r[id(x)]; if(!e) return; const os=(Array.isArray(e.o)&&e.o.length?e.o:[e]).filter(o=>o.p>0); if(os.length) x.o=os;}); render(); }).catch(()=>{});
+  });
+ }
  document.addEventListener('wp:saved',render);
- try{ cat=(await (await fetch('/cards.json')).json()).map(r=>({...r,t:'r'})); }catch(e){ cat=[]; }
+ document.addEventListener('wp:region',()=>{ if(ready) render(); });
+ // A failed or empty catalogue must never prune: that would delete saved items here and on the account.
+ try{ const r=await fetch('/cards.json'); if(!r.ok) throw new Error(); cat=(await r.json()).map(r=>({...r,t:'r'})); }catch(e){ cat=[]; }
+ noCat=!cat.length;
  cat=cat.concat(MORE);
  const q=new URLSearchParams(location.search); let signed=false, items=null;
  try{
@@ -98,7 +112,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
  if(!same(base,S.read())) S.write(base);
  if(q.get('auth')==='bad'){ const msg=$('keep-msg'); msg.hidden=false; msg.textContent=TX.keepErr; }
  if(q.has('sync')||q.has('auth')){ q.delete('sync'); q.delete('auth'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')); }
- render();
+ ready=true; render();
+ livePrices();
  $('keep-form').onsubmit=async e=>{
   e.preventDefault(); const f=e.target, i=f.querySelector('input[type=email]'), b=f.querySelector('button'), msg=$('keep-msg');
   if(!i.checkValidity()){ i.reportValidity(); return; }

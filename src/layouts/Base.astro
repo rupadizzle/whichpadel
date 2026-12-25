@@ -1,4 +1,5 @@
 ---
+import { BF_PROMO } from '../lib/features.js';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/parts/base.css';
@@ -29,7 +30,7 @@ const LN=LANG_NAME;
 const switcher = alts ? Object.entries(alts).filter(([l])=>l!==L2) : [];
 const canon = new URL(Astro.url.pathname, Astro.site).href;
 const bfHref = url('bf', L2);
-const showBf = !focus && Astro.url.pathname !== bfHref;
+const showBf = BF_PROMO && !focus && Astro.url.pathname !== bfHref;
 const short = t => t.replace('Best padel rackets ','').replace('Best padel racket ','').replace('Best ','').replace(/ \(.*\)$/,'').replace(/^for /,'For ').replace(/^of (\d+)/,'Top picks $1').replace(/^./,c=>c.toUpperCase());
 ---
 <html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>

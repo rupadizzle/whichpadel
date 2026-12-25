@@ -1,4 +1,4 @@
-import { merged } from './_us.js';
+import { merged, PARTIAL_TTL } from './_us.js';
 
 const MIN_DAYS = 21, MIN_PTS = 10, DAY = 864e5;
 const med = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -18,6 +18,7 @@ function verdict(e) {
 }
 const card = (c, e, pct) => ({ k: c.s, kind: c.k, m: c.m, b: c.b, y: c.y, u: c.u, i: c.i, p: e.p, c: e.c, shop: e.n || e.d || '', pct: pct || 0, s: e.s });
 const HDR = { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600' };
+const SHORT = { ...HDR, 'cache-control': `public, max-age=${PARTIAL_TTL}` };
 
 export async function onRequestGet(ctx) {
   try {
@@ -27,10 +28,12 @@ export async function onRequestGet(ctx) {
     if (hit) return hit;
     const origin = new URL(ctx.request.url).origin;
     const cat = await fetch(origin + '/deals-cat.json').then(r => r.ok ? r.json() : null).catch(() => null);
-    if (!cat) return new Response(JSON.stringify({ cut: [], real: [], low: [] }), { headers: HDR });
+    if (!cat) return new Response(JSON.stringify({ cut: [], real: [], low: [] }), { headers: SHORT });
+    let partial = false;
+    const read = r => { if (r.headers.get('x-wp-partial')) partial = true; return r.clone().json(); };
     const [pr, sh] = await Promise.all([
-      merged(ctx.env, 'PRICES', '/api/prices', '/api/prices', ctx).then(r => r.clone().json()).catch(() => null),
-      merged(ctx.env, 'SHOES', '/api/prices', '/api/shoe-prices', ctx).then(r => r.clone().json()).catch(() => null),
+      merged(ctx.env, 'PRICES', '/api/prices', '/api/prices', ctx).then(read).catch(() => { partial = true; return null; }),
+      merged(ctx.env, 'SHOES', '/api/prices', '/api/shoe-prices', ctx).then(read).catch(() => { partial = true; return null; }),
     ]);
     const items = [];
     for (const j of [pr, sh]) {
@@ -55,11 +58,11 @@ export async function onRequestGet(ctx) {
       real: take(byPct(inS.filter(x => x.v && (x.v.k === 'drop' || x.v.k === 'lowest'))), x => x.v.pct),
       low: take(byPct(inS.filter(x => x.v && x.v.k === 'lowest')), x => x.v.pct),
     };
-    const res = new Response(JSON.stringify(out), { headers: HDR });
+    const res = new Response(JSON.stringify(out), { headers: partial ? SHORT : HDR });
     const put = cache.put(key, res.clone());
     if (ctx.waitUntil) ctx.waitUntil(put); else await put;
     return res;
   } catch {
-    return new Response(JSON.stringify({ cut: [], real: [], low: [], err: true }), { status: 200, headers: HDR });
+    return new Response(JSON.stringify({ cut: [], real: [], low: [], err: true }), { status: 200, headers: SHORT });
   }
 }

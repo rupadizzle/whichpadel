@@ -10,7 +10,9 @@ export function cardOffers(r) {
   const raw = Array.isArray(live) && live.length
     ? live.filter(o => o && o.p > 0 && typeof o.u === 'string' && o.u.startsWith('https://'))
     : offersOf(r);
-  const out = raw.map((o, i) => ({ d: o.d, u: o.u, p: o.p, c: o.c, i }));
+  // An out-of-stock price is never quoted: with p 0 the shop only wins when nothing priced is left.
+  const inStock = raw.some(o => o.s !== 0);
+  const out = raw.map((o, i) => ({ d: o.d, u: o.u, p: inStock && o.s === 0 ? 0 : o.p, c: o.c, i }));
   const have = new Set((Array.isArray(live) && live.length ? live : raw).map(o => o.d));
   const urls = SOURCES.rackets && SOURCES.rackets[r.slug];
   if (!Array.isArray(urls)) return out;

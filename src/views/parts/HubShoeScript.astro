@@ -4,6 +4,8 @@ const { pv, T, C } = Astro.props;
 <script type="application/json" id="h-data" set:html={JSON.stringify({pv,T:{results:T.results,apply:T.apply,max3:C.max3,remove:C.remove,compare:C.compare,cmpPick:C.cmpPick}}).replace(/</g,'\\u003c')}></script>
 <script is:inline>
 (()=>{const {pv,T}=JSON.parse(document.getElementById('h-data').textContent); const $=id=>document.getElementById(id), grid=$('h-grid'); const items=[...grid.children]; items.forEach((li,i)=>li.dataset.o=i);
+// price in the chosen country's currency, so the filter and sort match what the cards show
+const cost=li=>{const e=li.querySelector('.pz[data-o]'); if(e&&window.WP) return WP.best(JSON.parse(e.dataset.o)).v; return pv[li.dataset.s];};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const parts=v=>String(v||'').split(',').map(s=>s.trim()).filter(Boolean);
 const rv=n=>[...document.querySelectorAll(`input[name="h-${n}"]:checked`)].map(i=>i.value).filter(Boolean).join(',');
@@ -16,8 +18,8 @@ const setQ=v=>{qv=v; if($('h-q').value!==v)$('h-q').value=v; if($('h-q2').value!
 const get=()=>({q:qv.trim(),brand:rv('brand'),g:rv('g'),so:rv('so'),sz:rv('sz'),min:$('h-min').value,max:$('h-max').value,sort:$('h-sort').value==='rec'?'':$('h-sort').value});
 const put=s=>{setQ((s.q||'').trim());setR('brand',s.brand||'');setR('g',s.g||'');setR('so',s.so||'');setR('sz',s.sz||'');$('h-min').value=s.min||'';$('h-max').value=s.max||'';$('h-sort').value=s.sort||'rec';$('h-sort2').value=s.sort||'rec'; paintBrands();};
 function apply(){const s=get(), q=s.q.toLowerCase(), mn=parseFloat(s.min), mx=parseFloat(s.max), bn=parts(s.brand), g=parts(s.g), so=parts(s.so), sz=parts(s.sz).map(Number); let n=0;
- const ok=li=>{const d=li.dataset, v=pv[d.s]; return (!q||li.textContent.toLowerCase().includes(q))&&(!bn.length||bn.includes(d.b))&&(!g.length||g.includes(d.g))&&(!so.length||so.some(x=>(d.so||'').split(' ').includes(x)))&&(!sz.length||(d.sz||'').split(' ').some(x=>sz.includes(Math.floor(+x))))&&((isNaN(mn)&&isNaN(mx))||(v!=null&&(isNaN(mn)||v>=mn)&&(isNaN(mx)||v<=mx)));};
- const P=li=>pv[li.dataset.s]??1e9; const map={'':(a,b)=>a.dataset.o-b.dataset.o,price:(a,b)=>P(a)-P(b),hi:(a,b)=>(P(b)===1e9)-(P(a)===1e9)||P(b)-P(a),new:(a,b)=>b.dataset.y-a.dataset.y||a.dataset.o-b.dataset.o,old:(a,b)=>(+a.dataset.y||9999)-(+b.dataset.y||9999)||a.dataset.o-b.dataset.o,shops:(a,b)=>b.dataset.n-a.dataset.n||P(a)-P(b)}; const f=map[s.sort]||map[''];
+ const ok=li=>{const d=li.dataset, v=cost(li); return (!q||li.textContent.toLowerCase().includes(q))&&(!bn.length||bn.includes(d.b))&&(!g.length||g.includes(d.g))&&(!so.length||so.some(x=>(d.so||'').split(' ').includes(x)))&&(!sz.length||(d.sz||'').split(' ').some(x=>sz.includes(Math.floor(+x))))&&((isNaN(mn)&&isNaN(mx))||(v!=null&&(isNaN(mn)||v>=mn)&&(isNaN(mx)||v<=mx)));};
+ const P=li=>cost(li)??1e9; const map={'':(a,b)=>a.dataset.o-b.dataset.o,price:(a,b)=>P(a)-P(b),hi:(a,b)=>(P(b)===1e9)-(P(a)===1e9)||P(b)-P(a),new:(a,b)=>b.dataset.y-a.dataset.y||a.dataset.o-b.dataset.o,old:(a,b)=>(+a.dataset.y||9999)-(+b.dataset.y||9999)||a.dataset.o-b.dataset.o,shops:(a,b)=>b.dataset.n-a.dataset.n||P(a)-P(b)}; const f=map[s.sort]||map[''];
  [...items].sort(f).forEach(li=>{const on=ok(li); li.hidden=!on; if(on) n++; grid.appendChild(li);});
  $('h-count').textContent=T.results.replace('§',n); $('h-apply').textContent=T.apply.replace('§',n); $('h-empty').hidden=n>0;
  const c=(s.q?1:0)+g.length+bn.length+so.length+sz.length+((s.min||s.max)?1:0); $('h-fn').textContent=c?`(${c})`:'';
@@ -55,5 +57,7 @@ if(linked.length>=2){sel.splice(0,sel.length,...linked); qs.delete('s'); const q
 if(sel.length) tray();
 const s0={}; KEYS.forEach(k=>s0[k]=qs.get(k)||''); if(KEYS.some(k=>s0[k])){put(s0); apply();}
 if(linked.length>=2) openTake();
+// re-filter when the country or live prices change, leaving the address (and any campaign tags) as it was
+document.addEventListener('wp:region',()=>{const u=location.href, st=history.state; apply(); history.replaceState(st,'',u);});
 })();
 </script>
