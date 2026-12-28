@@ -8,6 +8,7 @@ function addr(value, fallbackName){
 }
 
 function headerName(s){
+  s = String(s).replace(/[\r\n]+/g, ' ');
   return /^[\x20-\x7E]*$/.test(s) ? s : '=?UTF-8?B?'+btoa(unescape(encodeURIComponent(s)))+'?=';
 }
 
@@ -16,7 +17,7 @@ function formatAddr({email, name}){
   return name ? headerName(name)+' <'+email+'>' : email;
 }
 
-export function mime({from, to, subject, text, html, replyTo}){
+export function mime({from, to, subject, text, html, replyTo, headers}){
   const boundary = 'wp_'+crypto.randomUUID().replace(/-/g,'');
   const lines = [
     'From: '+formatAddr(from),
@@ -25,6 +26,7 @@ export function mime({from, to, subject, text, html, replyTo}){
     'Subject: '+headerName(subject||''),
     'Date: '+new Date().toUTCString(),
     'Message-ID: <'+crypto.randomUUID()+'@whichpadel.com>',
+    ...Object.entries(headers||{}).map(([k, v])=>k+': '+v),
     'MIME-Version: 1.0',
     'Content-Type: multipart/alternative; boundary="'+boundary+'"',
     '',
@@ -53,6 +55,7 @@ export function payload(input){
     subject: input&&input.subject||'',
     text: input&&input.text||'',
     html: input&&input.html||'',
+    headers: input&&input.headers,
   });
   return {from: from.email, to: to.email, raw, replyTo: replyTo.email};
 }
