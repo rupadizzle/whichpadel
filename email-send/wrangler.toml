@@ -3,6 +3,26 @@ main = "src/index.js"
 compatibility_date = "2026-10-20"
 workers_dev = false
 
+# Price alerts: one check a day, 07:27 UTC. (Cron budget: 5 per account on the free plan; the price Workers use 3.)
+[triggers]
+crons = ["27 7 * * *"]
+
+# off | dry (works everything out, emails nobody) | owner (only hello@whichpadel.com's own account) | all
+[vars]
+ALERTS_MODE = "dry"
+
+[[services]]
+binding = "PRICES"
+service = "whichpadel-prices"
+
+[[services]]
+binding = "US"
+service = "whichpadel-us-prices"
+
+[[services]]
+binding = "SHOES"
+service = "whichpadel-shoe-prices"
+
 [[send_email]]
 name = "MAIL"
 allowed_sender_addresses = ["noreply@whichpadel.com"]
@@ -12,6 +32,12 @@ binding = "ACCT"
 database_name = "whichpadel-accounts"
 database_id = "18a6503d-938d-4b46-9c0d-07022fb5ab98"
 preview_database_id = "2dbd9911-d4cd-4d04-8c6f-9f391ceabf96"
+
+[env.preview.triggers]
+crons = []
+
+[env.preview.vars]
+ALERTS_MODE = "off"
 
 [[env.preview.send_email]]
 name = "MAIL"

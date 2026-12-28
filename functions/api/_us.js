@@ -11,7 +11,7 @@ const PARTIAL_HDR={'content-type':'application/json','cache-control':`public, ma
 const whole=x=>!!(x&&x.r&&!x.pending);
 const get=(env,svc,path)=>{const u=URLS[svc]+path; const p=env&&env[svc]?env[svc].fetch(new Request(u)):fetch(u,{cf:{cacheTtl:CACHE_TTL}}); return p.then(r=>r.ok?r.json():null).catch(()=>null);};
 
-async function mergeBody(env, svc, path, usPath){
+export async function mergeBody(env, svc, path, usPath){
  const [a,b]=await Promise.all([get(env,svc,path),get(env,'US',usPath)]); const out=a&&a.r?a:{updated:new Date().toISOString(),r:{}};
  if(b&&b.r) for(const [k,e] of Object.entries(b.r)){const cur=out.r[k]; const uo=e.o||[{d:e.d,n:e.n,p:e.p,c:e.c,u:e.u,s:e.s,t:e.t,min30:e.min30}];
   if(!cur) out.r[k]=e; else cur.o=[...(cur.o||[]),...uo];}
